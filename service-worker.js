@@ -1,4 +1,4 @@
-const CACHE = 'xiaowanzi-dash-v1';
+const CACHE = 'ruizi-planet-v2';
 const ASSETS = [
   './',
   './index.html',
