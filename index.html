@@ -403,7 +403,7 @@ table.reading-table tr:hover{background:var(--primary-soft)}
 </head>
 <body>
 
-<input type="file" id="avatarFileInput" accept="image/*" style="display:none" onchange="handleAvatarUpload(event)">
+<input type="file" id="avatarFileInput" accept="image/*" style="position:absolute;width:0;height:0;opacity:0;overflow:hidden;border:0;padding:0;margin:0" onchange="handleAvatarUpload(event)">
   <div id="splash">
   <div class="splash-bg"></div>
   <div class="splash-mascot" id="splashAvatarBox" onclick="uploadAvatar()" title="点击更换头像">
@@ -1839,7 +1839,7 @@ function renderLife(){
   $$('#exType [data-ex]').forEach(b => b.onclick = () => { curExType = b.dataset.ex; highlight('#exType', b); });
   drawWeightChart();
   renderMoodCal();
-  renderWeightCal();;
+  renderWeightCal();
   renderExCal();
   renderFoods();
 }
@@ -1864,7 +1864,7 @@ function saveLifeState(){
   saveData();
   drawWeightChart();
   renderMoodCal();
-  renderWeightCal();;
+  renderWeightCal();
   toast('🌿 今日状态已保存');
   addCoin(1, 'other', '生活状态打卡');
 }
@@ -2029,8 +2029,7 @@ function drawWeightChart(){
     $('#weightSuggest').textContent = '继续记录,看到趋势后会有更精准的建议～';
   }
 }
-function renderMoodCal();
-  renderWeightCal();{
+function renderMoodCal(){
   $('#moodMonthLabel').textContent = `${moodYear}年${moodMonth+1}月`;
   $('#moodCal').innerHTML = buildMonthCal(new Date(moodYear, moodMonth, 1), d => data.moods[d]);
   // 但 cell 是空 div,我们要重新渲染带 mood 颜色
@@ -2058,7 +2057,7 @@ function changeMoodMonth(d){
   if(moodMonth < 0){ moodMonth = 11; moodYear--; }
   if(moodMonth > 11){ moodMonth = 0; moodYear++; }
   renderMoodCal();
-  renderWeightCal();;
+  renderWeightCal();
 }
 function changeExMonth(d){
   exMonth += d;
@@ -2431,33 +2430,6 @@ function removeHobby(idx){
 }
 
 /* ===== AI 学习 ===== */
-const PODCASTS = [
-  {name:'商业就是这样', meta:'声动活泼 · 每周更新', desc:'用商业逻辑看日常生活,小到一杯奶茶,大到一家公司。', url:'https://www.xiaoyuzhoufm.com/podcast/5e6cbaa7e0e4a36bbf2e0d8b'},
-  {name:'文化有限', meta:'大内密谈 · 文化类', desc:'每期读一本书,关于书、关于人、关于这个时代。', url:'https://www.xiaoyuzhoufm.com/podcast/5e280c5ae0e4a33b1a5b8e6a'},
-  {name:'随机波动', meta:'三位女性谈话节目', desc:'关于女性、生活、社会,温柔又有力量。', url:'https://www.xiaoyuzhoufm.com/podcast/5e280c5ae0e4a33b1a5b8e6c'},
-  {name:'不合时宜', meta:'于婉莹 · 访谈', desc:'深度访谈,关于时代、选择、坚持。', url:'https://www.xiaoyuzhoufm.com/podcast/5ed8a3b6e0e4a36bbf2e0d8c'},
-  {name:'黑水公园', meta:'影视评论播客', desc:'聊电影、聊剧、聊故事,影视迷的深夜食堂。', url:'https://www.xiaoyuzhoufm.com/podcast/5e280c5ae0e4a33b1a5b8e6e'},
-  {name:'纵横四海', meta:'人物访谈', desc:'对话各行业有趣的人,看见不一样的人生。', url:'https://www.xiaoyuzhoufm.com/podcast/5e6cbaa7e0e4a36bbf2e0d8a'},
-  {name:'知行小酒馆', meta:'有知有行 · 投资', desc:'投资,是为了更好地生活。', url:'https://www.xiaoyuzhoufm.com/podcast/5e7e9f9be0e4a36bbf2e0d8d'},
-  {name:'The Daily', meta:'NYTimes · 英文', desc:'每天 20 分钟,听懂全世界。', url:'https://www.nytimes.com/column/the-daily'},
-  {name:'TED Talks Daily', meta:'TED · 英文', desc:'全球最聪明的头脑,每天一个想法。', url:'https://www.ted.com/podcasts/ted-talks-daily'},
-  {name:'Hidden Brain', meta:'Shankar Vedantam', desc:'关于人类行为背后的隐形力量。', url:'https://hiddenbrain.org/podcast/'}
-];
-function renderPodcasts(){
-  const list = $('#podcastList');
-  if(!list) return;
-  list.innerHTML = PODCASTS.map(p => `
-    <a class="podcast-card" href="${p.url}" target="_blank" rel="noopener" style="text-decoration:none;color:inherit">
-      <div class="podcast-cover">🎙️</div>
-      <div class="podcast-info">
-        <div class="podcast-name">${p.name}</div>
-        <div class="podcast-meta">${p.meta}</div>
-        <div class="podcast-desc">${p.desc}</div>
-      </div>
-      <div class="podcast-play">▶</div>
-    </a>
-  `).join('');
-}
 function renderSkills(){
   const q = ($('#skillSearch')?.value || '').toLowerCase();
   const list = SKILLS.filter(s => !q || s.name.toLowerCase().includes(q));
