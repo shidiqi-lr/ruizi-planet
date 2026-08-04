@@ -1,0 +1,2617 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#FF8FA3">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="蕊子星球联络基站">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%23FFB6C1'/><text x='50%25' y='70%25' font-size='60' text-anchor='middle'>🍡</text></svg>">
+<link rel="apple-touch-icon" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%23FFB6C1'/><text x='50%25' y='70%25' font-size='60' text-anchor='middle'>🍡</text></svg>">
+<title>🌸 蕊子星球联络基站</title>
+<style>
+
+:root{
+  --primary:#FF8FA3;
+  --primary-light:#FFC8DD;
+  --primary-soft:#FFE5EC;
+  --secondary:#FFD3B6;
+  --accent:#B5DEFF;
+  --accent-dark:#87CEEB;
+  --bg:#FFF8E7;
+  --bg-card:#FFFFFF;
+  --bg-soft:#FFF0E5;
+  --text:#5C4A3A;
+  --text-light:#8B7B6B;
+  --text-mute:#B8A99A;
+  --success:#95D5B2;
+  --warning:#FFD93D;
+  --gold:#FFD700;
+  --line:#F5E6D3;
+  --shadow:0 4px 20px rgba(255,143,163,0.15);
+  --shadow-lg:0 8px 30px rgba(255,143,163,0.25);
+  --radius:18px;
+  --radius-sm:10px;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+  background:var(--bg);color:var(--text);font-size:15px;line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+input,textarea,select{font-family:inherit;font-size:inherit;color:inherit;border:none;outline:none;background:transparent}
+a{color:var(--primary);text-decoration:none}
+::-webkit-scrollbar{width:6px;height:6px}
+::-webkit-scrollbar-thumb{background:var(--primary-light);border-radius:3px}
+::-webkit-scrollbar-track{background:transparent}
+#splash{position:fixed;inset:0;background:linear-gradient(135deg,#FFD3B6 0%,#FFB6C1 50%,#FFC8DD 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:9999;transition:opacity .8s ease,transform .8s ease;padding:30px;text-align:center;overflow:hidden}
+#splash.hide{opacity:0;transform:scale(1.1);pointer-events:none}
+.splash-bg{position:absolute;inset:0;pointer-events:none;opacity:.4;background-image:radial-gradient(circle at 20% 20%,rgba(255,255,255,.6) 0,transparent 8%),radial-gradient(circle at 80% 30%,rgba(255,255,255,.5) 0,transparent 6%),radial-gradient(circle at 60% 80%,rgba(255,255,255,.5) 0,transparent 10%),radial-gradient(circle at 30% 70%,rgba(255,255,255,.4) 0,transparent 7%)}
+.splash-mascot{width:160px;height:160px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#FFF,#FFE5EC);display:flex;align-items:center;justify-content:center;font-size:90px;box-shadow:var(--shadow-lg);margin-bottom:30px;position:relative;animation:float 3s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.splash-date{color:#5C4A3A;font-weight:600;font-size:16px;letter-spacing:1px;background:rgba(255,255,255,.5);padding:6px 16px;border-radius:20px;margin-bottom:12px}
+.splash-time{font-size:48px;font-weight:800;color:#5C4A3A;letter-spacing:2px;text-shadow:0 2px 8px rgba(255,255,255,.5);margin-bottom:20px;font-variant-numeric:tabular-nums}
+.splash-title{font-size:28px;font-weight:800;color:#5C4A3A;margin-bottom:6px}
+.splash-sub{font-size:16px;color:#8B5A6B;margin-bottom:30px;letter-spacing:1px}
+.splash-quote{font-size:14px;color:#7A5C50;line-height:1.8;max-width:320px;padding:16px 20px;background:rgba(255,255,255,.4);border-radius:16px;backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.5);margin-bottom:36px;min-height:80px;display:flex;align-items:center;justify-content:center}
+.splash-btn{padding:14px 48px;border-radius:30px;background:linear-gradient(135deg,#FF8FA3,#FF6B9D);color:#fff;font-size:18px;font-weight:700;box-shadow:0 8px 20px rgba(255,107,157,.4);transition:all .3s;letter-spacing:2px;display:flex;align-items:center;gap:8px}
+.splash-btn:active{transform:scale(.95)}
+.splash-hint{position:absolute;bottom:30px;font-size:12px;color:#8B5A6B;opacity:.7}
+#app{display:none;height:100vh;height:100dvh;position:relative}
+#app.show{display:flex}
+#sidebar{width:240px;flex-shrink:0;background:linear-gradient(180deg,#FFE5EC 0%,#FFF0E5 100%);border-right:1px solid var(--line);display:flex;flex-direction:column;padding:20px 14px;overflow-y:auto}
+.brand{display:flex;align-items:center;gap:10px;padding:10px 12px;margin-bottom:18px}
+.brand-icon{width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,#FF8FA3,#FFC8DD);display:flex;align-items:center;justify-content:center;font-size:26px;box-shadow:var(--shadow)}
+.brand-text{font-size:16px;font-weight:800;color:var(--text)}
+.brand-text small{display:block;font-size:11px;color:var(--text-light);font-weight:500;margin-top:2px}
+.nav-section{font-size:11px;color:var(--text-mute);padding:10px 12px 6px;letter-spacing:1px;font-weight:600}
+.nav-item{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:12px;font-size:14px;font-weight:500;color:var(--text);transition:all .2s;margin-bottom:2px;cursor:pointer;position:relative}
+.nav-item:hover{background:rgba(255,143,163,.1)}
+.nav-item.active{background:linear-gradient(135deg,#FF8FA3,#FFB6C1);color:#fff;font-weight:600;box-shadow:0 4px 12px rgba(255,143,163,.3)}
+.nav-item.active::before{content:'';position:absolute;left:-14px;top:50%;transform:translateY(-50%);width:4px;height:60%;background:var(--primary);border-radius:0 3px 3px 0}
+.nav-icon{font-size:20px;width:24px;text-align:center}
+.sidebar-foot{margin-top:auto;padding-top:14px;font-size:11px;color:var(--text-mute);text-align:center}
+.topbar{display:none;position:sticky;top:0;z-index:50;background:linear-gradient(135deg,#FFE5EC,#FFF0E5);padding:14px 16px;align-items:center;gap:12px;border-bottom:1px solid var(--line);backdrop-filter:blur(10px)}
+.topbar-icon{width:36px;height:36px;border-radius:12px;background:linear-gradient(135deg,#FF8FA3,#FFC8DD);display:flex;align-items:center;justify-content:center;font-size:20px}
+.topbar-title{font-size:16px;font-weight:700;flex:1}
+.topbar-actions{display:flex;gap:8px;align-items:center}
+.coin-pill{background:linear-gradient(135deg,#FFD700,#FFA500);color:#fff;padding:6px 12px;border-radius:20px;font-size:13px;font-weight:700;display:flex;align-items:center;gap:4px;box-shadow:0 2px 8px rgba(255,165,0,.3)}
+.menu-btn{width:36px;height:36px;border-radius:10px;background:rgba(255,255,255,.6);font-size:18px;display:flex;align-items:center;justify-content:center}
+#content{flex:1;overflow-y:auto;overflow-x:hidden;background:var(--bg);position:relative}
+.page{display:none;padding:24px 30px 60px;max-width:1100px;margin:0 auto;animation:fadeIn .4s ease}
+.page.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.page-head{margin-bottom:24px}
+.page-head h1{font-size:26px;font-weight:800;color:var(--text);display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.page-head .sub{color:var(--text-light);font-size:14px;display:flex;align-items:center;gap:6px}
+.card{background:var(--bg-card);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow);border:1px solid var(--line);margin-bottom:18px}
+.card-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;flex-wrap:wrap;gap:10px}
+.card-title{font-size:17px;font-weight:700;color:var(--text);display:flex;align-items:center;gap:8px}
+.card-title .ico{font-size:20px}
+.card-sub{font-size:12px;color:var(--text-light)}
+.row{display:flex;gap:12px;flex-wrap:wrap}
+.col{flex:1;min-width:0}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.btn{padding:10px 20px;border-radius:12px;font-weight:600;font-size:14px;display:inline-flex;align-items:center;justify-content:center;gap:6px;transition:all .2s}
+.btn-primary{background:linear-gradient(135deg,#FF8FA3,#FF6B9D);color:#fff;box-shadow:0 4px 12px rgba(255,107,157,.3)}
+.btn-primary:active{transform:scale(.96)}
+.btn-soft{background:var(--primary-soft);color:var(--primary)}
+.btn-soft:active{transform:scale(.96)}
+.btn-ghost{background:transparent;color:var(--text-light);border:1px solid var(--line)}
+.btn-warn{background:linear-gradient(135deg,#FFD700,#FFA500);color:#fff}
+.btn-block{width:100%}
+.btn-sm{padding:6px 12px;font-size:12px;border-radius:8px}
+.input,.textarea,.select{width:100%;padding:10px 14px;background:var(--bg-soft);border-radius:10px;border:1px solid transparent;transition:all .2s}
+.input:focus,.textarea:focus,.select:focus{background:#fff;border-color:var(--primary-light)}
+.textarea{min-height:80px;resize:vertical;line-height:1.6}
+.tag{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:600;background:var(--primary-soft);color:var(--primary)}
+.tag.gold{background:linear-gradient(135deg,#FFF3B0,#FFE066);color:#B8860B}
+.tag.green{background:#D4F4E2;color:#2D8659}
+.tag.blue{background:#D4E9FF;color:#2A6FB0}
+.tag.pink{background:var(--primary-soft);color:var(--primary)}
+.divider{height:1px;background:var(--line);margin:14px 0}
+.tips-box{background:linear-gradient(135deg,#FFF8E7,#FFE5EC);border:2px dashed var(--primary-light);border-radius:var(--radius);padding:18px;margin-bottom:18px}
+.tips-input{display:flex;gap:8px;margin-top:10px}
+.tips-input input{flex:1;padding:10px 14px;background:#fff;border-radius:10px}
+.tips-list{margin-top:12px;display:flex;flex-direction:column;gap:8px}
+.tip-item{background:#fff;padding:10px 14px;border-radius:10px;display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13px}
+.tip-item .x{color:var(--text-mute);padding:2px 6px}
+.task-card{background:#fff;border-radius:14px;padding:16px;display:flex;align-items:center;gap:12px;border:2px solid var(--line);transition:all .3s;margin-bottom:10px}
+.task-card.done{background:linear-gradient(135deg,#D4F4E2,#E8F8EE);border-color:var(--success)}
+.task-check{width:28px;height:28px;border-radius:50%;border:2px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;transition:all .2s}
+.task-card.done .task-check{background:var(--success);border-color:var(--success);color:#fff}
+.task-info{flex:1}
+.task-name{font-size:14px;font-weight:600}
+.task-reward{font-size:11px;color:var(--text-light);margin-top:2px;display:flex;align-items:center;gap:4px}
+.news-card{background:#fff;border-radius:14px;padding:14px;margin-bottom:10px;border-left:4px solid var(--accent);transition:all .2s;cursor:pointer}
+.news-card:hover{transform:translateX(4px);box-shadow:var(--shadow)}
+.news-source{font-size:11px;color:var(--text-light);margin-bottom:4px;display:flex;align-items:center;gap:6px}
+.news-title{font-size:14px;font-weight:600;margin-bottom:4px;line-height:1.5}
+.news-desc{font-size:12px;color:var(--text-light)}
+.news-link{display:inline-flex;align-items:center;gap:4px;margin-top:6px;font-size:12px;color:var(--primary);font-weight:600}
+.book-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px;margin-top:14px}
+.book-card{background:#fff;border-radius:14px;padding:14px;border:1px solid var(--line);transition:all .3s;cursor:pointer}
+.book-card:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.book-cover{height:120px;border-radius:8px;background:linear-gradient(135deg,var(--primary-light),var(--accent));display:flex;align-items:center;justify-content:center;font-size:48px;margin-bottom:10px;color:#fff;text-shadow:0 2px 4px rgba(0,0,0,.2)}
+.book-name{font-size:14px;font-weight:700;margin-bottom:4px}
+.book-author{font-size:11px;color:var(--text-light);margin-bottom:6px}
+.book-intro{font-size:11px;color:var(--text-light);line-height:1.5;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.book-reason{font-size:11px;color:var(--primary);margin-top:6px;padding:6px 8px;background:var(--primary-soft);border-radius:6px;line-height:1.5}
+.calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:12px}
+.cal-cell{aspect-ratio:1;background:var(--bg-soft);border-radius:6px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:11px;color:var(--text-light);position:relative}
+.cal-cell.has{background:linear-gradient(135deg,#FF8FA3,#FFB6C1);color:#fff;font-weight:700}
+.cal-cell.today{border:2px solid var(--primary)}
+.cal-cell.sun{color:#E26D5C}
+.cal-cell.sat{color:#5B7DB1}
+.cal-head{font-size:11px;text-align:center;color:var(--text-light);font-weight:600;padding:6px 0}
+.cal-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}
+.stat-box{background:linear-gradient(135deg,var(--primary-soft),var(--bg-soft));padding:12px;border-radius:10px;text-align:center}
+.stat-num{font-size:22px;font-weight:800;color:var(--primary);font-variant-numeric:tabular-nums}
+.stat-label{font-size:11px;color:var(--text-light);margin-top:2px}
+table.reading-table{width:100%;border-collapse:collapse;font-size:12px;margin-top:10px}
+table.reading-table th,table.reading-table td{padding:8px 6px;text-align:left;border-bottom:1px solid var(--line)}
+table.reading-table th{background:var(--bg-soft);color:var(--text-light);font-weight:600;font-size:11px}
+table.reading-table tr:hover{background:var(--primary-soft)}
+.photo-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(90px,1fr));gap:10px;margin-top:10px}
+.photo-item{aspect-ratio:1;border-radius:10px;background:linear-gradient(135deg,var(--accent),var(--primary-light));display:flex;align-items:center;justify-content:center;font-size:32px;cursor:pointer;position:relative;overflow:hidden}
+.photo-item img{width:100%;height:100%;object-fit:cover}
+.photo-add{border:2px dashed var(--primary-light);background:var(--primary-soft);color:var(--primary);font-size:24px}
+.diary-entry{background:#fff;border-radius:14px;padding:16px;margin-bottom:12px;border-left:4px solid var(--primary-light)}
+.diary-date{font-size:12px;color:var(--text-light);margin-bottom:8px;display:flex;align-items:center;gap:6px}
+.diary-text{font-size:13px;line-height:1.7;white-space:pre-wrap}
+.stage-bar{display:flex;gap:6px;margin-bottom:16px;flex-wrap:wrap}
+.stage-pill{padding:6px 14px;border-radius:20px;font-size:12px;font-weight:600;background:var(--bg-soft);color:var(--text-light)}
+.stage-pill.active{background:linear-gradient(135deg,#FF8FA3,#FFB6C1);color:#fff}
+.stage-pill.done{background:#D4F4E2;color:#2D8659}
+.word-card{background:linear-gradient(135deg,#FFF8E7,#FFE5EC);border-radius:18px;padding:20px;margin-bottom:12px;border:2px solid var(--primary-light)}
+.word-en{font-size:24px;font-weight:800;color:var(--text);margin-bottom:4px}
+.word-phonetic{font-size:13px;color:var(--text-light);margin-bottom:8px;font-style:italic}
+.word-cn{font-size:14px;color:var(--text);margin-bottom:8px}
+.word-tag{display:inline-block;background:rgba(255,143,163,.2);color:var(--primary);font-size:10px;padding:2px 8px;border-radius:8px;margin-right:4px}
+.mode-tabs{display:flex;background:var(--bg-soft);border-radius:12px;padding:4px;margin-bottom:16px}
+.mode-tab{flex:1;padding:10px;text-align:center;border-radius:8px;font-size:13px;font-weight:600;color:var(--text-light);transition:all .2s;cursor:pointer}
+.mode-tab.active{background:linear-gradient(135deg,#FF8FA3,#FFB6C1);color:#fff;box-shadow:var(--shadow)}
+.dictation-input{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0}
+.dict-input{width:60px;height:50px;text-align:center;background:#fff;border:2px solid var(--line);border-radius:8px;font-size:20px;font-weight:700;text-transform:uppercase}
+.dict-input:focus{border-color:var(--primary)}
+.dict-input.correct{background:#D4F4E2;border-color:var(--success)}
+.dict-input.wrong{background:#FFE0E0;border-color:#FF6B6B}
+.sentence-card{background:#fff;border-radius:14px;padding:18px;margin-top:12px;border-left:4px solid var(--accent)}
+.sentence-en{font-size:14px;line-height:1.8;margin-bottom:10px;font-weight:500}
+.sentence-cn{font-size:13px;color:var(--text-light);line-height:1.7;padding:10px;background:var(--bg-soft);border-radius:8px;margin-bottom:10px}
+.sentence-parse{font-size:12px;line-height:1.7}
+.sentence-parse b{color:var(--primary)}
+.celebrate{text-align:center;padding:30px;background:linear-gradient(135deg,#FFF8E7,#FFE5EC);border-radius:18px}
+.celebrate-emoji{font-size:60px;margin-bottom:12px;animation:bounce 1s infinite}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.celebrate-text{font-size:20px;font-weight:800;color:var(--primary);margin-bottom:8px}
+.celebrate-sub{font-size:13px;color:var(--text-light)}
+.article-card{background:#fff;border-radius:14px;padding:20px;margin-bottom:14px;border:1px solid var(--line)}
+.article-meta{display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.article-title{font-size:17px;font-weight:700;margin-bottom:10px;line-height:1.5}
+.article-body{font-size:13px;line-height:1.9;color:var(--text);margin-bottom:10px}
+.article-body p{margin-bottom:8px;text-indent:2em}
+.article-link{display:inline-flex;align-items:center;gap:4px;padding:6px 12px;background:var(--primary-soft);color:var(--primary);border-radius:8px;font-size:12px;font-weight:600}
+.template-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;margin-top:10px}
+.template-card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px;cursor:pointer;transition:all .2s}
+.template-card:hover{border-color:var(--primary);transform:translateY(-2px)}
+.template-icon{font-size:24px;margin-bottom:6px}
+.template-name{font-size:13px;font-weight:600;margin-bottom:2px}
+.template-desc{font-size:11px;color:var(--text-light)}
+.gold-list{list-style:none;margin-top:10px}
+.gold-list li{padding:8px 12px;background:var(--bg-soft);border-radius:8px;margin-bottom:6px;font-size:13px;border-left:3px solid var(--gold);line-height:1.6}
+.video-row{display:flex;align-items:center;gap:12px;padding:10px;background:#fff;border-radius:10px;margin-bottom:8px;border:1px solid var(--line)}
+.video-thumb{width:90px;height:60px;border-radius:8px;flex-shrink:0;background:linear-gradient(135deg,var(--primary-light),var(--accent));display:flex;align-items:center;justify-content:center;font-size:24px;color:#fff}
+.video-info{flex:1;min-width:0}
+.video-title{font-size:13px;font-weight:600;margin-bottom:4px;line-height:1.4}
+.video-meta{font-size:11px;color:var(--text-light)}
+.mood-cell{aspect-ratio:1;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:10px;color:#fff;font-weight:700}
+.mood-1{background:#E26D5C}
+.mood-2{background:#F4A261}
+.mood-3{background:#F4D35E;color:#5C4A3A}
+.mood-4{background:#A8D8B9;color:#2D5F3F}
+.mood-5{background:#6BCB77}
+.weight-chart{background:#fff;border-radius:14px;padding:16px;height:240px;position:relative;margin-top:10px}
+.food-table{width:100%;font-size:12px;border-collapse:collapse;margin-top:10px}
+.food-table th,.food-table td{padding:8px;border-bottom:1px solid var(--line);text-align:left}
+.food-table th{color:var(--text-light);font-weight:600;background:var(--bg-soft)}
+.food-table .num{font-variant-numeric:tabular-nums;text-align:right}
+.macro-bar{display:flex;height:8px;border-radius:4px;overflow:hidden;margin-top:6px;background:var(--bg-soft)}
+.macro-bar > div{height:100%}
+.macro-c{background:#FF8FA3}
+.macro-p{background:#95D5B2}
+.macro-f{background:#FFD93D}
+.macro-legend{display:flex;gap:10px;margin-top:6px;font-size:11px;color:var(--text-light)}
+.macro-legend span{display:flex;align-items:center;gap:3px}
+.macro-legend span::before{content:'';width:8px;height:8px;border-radius:2px;display:inline-block}
+.macro-legend .l-c::before{background:#FF8FA3}
+.macro-legend .l-p::before{background:#95D5B2}
+.macro-legend .l-f::before{background:#FFD93D}
+.account-tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px;margin-bottom:14px;scrollbar-width:none}
+.account-tabs::-webkit-scrollbar{display:none}
+.account-tab{padding:8px 14px;border-radius:10px;font-size:12px;font-weight:600;background:#fff;color:var(--text-light);border:1px solid var(--line);white-space:nowrap;flex-shrink:0}
+.account-tab.active{background:linear-gradient(135deg,#FF8FA3,#FFB6C1);color:#fff;border-color:transparent}
+.account-card{background:linear-gradient(135deg,#FF8FA3,#FFB6C1);border-radius:18px;padding:20px;color:#fff;margin-bottom:14px;position:relative;overflow:hidden}
+.account-card.abc{background:linear-gradient(135deg,#4A90E2,#7B68EE)}
+.account-card.ccb{background:linear-gradient(135deg,#2E8B57,#3CB371)}
+.account-card.bcm{background:linear-gradient(135deg,#FF6347,#FF7F50)}
+.account-card.wx{background:linear-gradient(135deg,#1AAD19,#07C160)}
+.account-card.zfb{background:linear-gradient(135deg,#1677FF,#4FACFE)}
+.account-card.cmb{background:linear-gradient(135deg,#DC143C,#FF6B6B)}
+.account-card.ccb-card{background:linear-gradient(135deg,#B8860B,#DAA520)}
+.account-name{font-size:13px;opacity:.9}
+.account-balance{font-size:28px;font-weight:800;margin-top:4px;font-variant-numeric:tabular-nums}
+.account-meta{font-size:11px;opacity:.85;margin-top:4px}
+.account-card::after{content:'';position:absolute;right:-30px;top:-30px;width:120px;height:120px;border-radius:50%;background:rgba(255,255,255,.1)}
+.finance-summary{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:14px}
+.fs-box{background:#fff;padding:12px;border-radius:12px;text-align:center;border:1px solid var(--line)}
+.fs-num{font-size:18px;font-weight:800;font-variant-numeric:tabular-nums}
+.fs-num.in{color:#E26D5C}
+.fs-num.out{color:#2D8659}
+.fs-label{font-size:11px;color:var(--text-light);margin-top:2px}
+.finance-list{background:#fff;border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+.finance-row{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid var(--line);font-size:13px}
+.finance-row:last-child{border-bottom:none}
+.finance-icon{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;background:var(--bg-soft)}
+.finance-info{flex:1;min-width:0}
+.finance-name{font-weight:600;margin-bottom:2px}
+.finance-purpose{font-size:11px;color:var(--text-light)}
+.finance-amt{font-weight:700;font-variant-numeric:tabular-nums}
+.finance-amt.in{color:#E26D5C}
+.finance-amt.out{color:#2D8659}
+.blog-card{background:#fff;border-radius:14px;padding:20px;margin-bottom:14px;border:1px solid var(--line);transition:all .2s;cursor:pointer}
+.blog-card:hover{box-shadow:var(--shadow);transform:translateY(-2px)}
+.blog-cover{height:160px;border-radius:10px;background:linear-gradient(135deg,#FF8FA3,#FFD3B6);margin-bottom:12px;display:flex;align-items:center;justify-content:center;font-size:50px;color:#fff}
+.blog-meta{display:flex;gap:8px;margin-bottom:8px;flex-wrap:wrap}
+.blog-title{font-size:18px;font-weight:700;margin-bottom:8px;line-height:1.5}
+.blog-preview{font-size:13px;color:var(--text-light);line-height:1.7;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.blog-detail{background:#fff;border-radius:14px;padding:24px}
+.blog-detail h2{font-size:22px;font-weight:800;margin-bottom:8px}
+.blog-detail .body{font-size:14px;line-height:2;color:var(--text);margin:14px 0}
+.blog-detail .body p{margin-bottom:12px}
+.search-bar{display:flex;gap:8px;background:#fff;border-radius:14px;padding:6px;border:1px solid var(--line);margin-bottom:14px}
+.search-bar input{flex:1;padding:8px 10px;background:transparent}
+.search-bar button{background:linear-gradient(135deg,#FF8FA3,#FFB6C1);color:#fff;padding:8px 16px;border-radius:10px;font-size:13px;font-weight:600}
+.hobby-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px;margin-bottom:14px}
+.hobby-chip{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 8px;text-align:center;cursor:pointer;transition:all .2s}
+.hobby-chip:hover{border-color:var(--primary);transform:translateY(-2px)}
+.hobby-emoji{font-size:28px;margin-bottom:4px}
+.hobby-name{font-size:12px;font-weight:600}
+.podcast-card{background:#fff;border-radius:14px;padding:14px;margin-bottom:10px;display:flex;align-items:center;gap:12px;border:1px solid var(--line)}
+.podcast-cover{width:60px;height:60px;border-radius:10px;flex-shrink:0;background:linear-gradient(135deg,#FF8FA3,#B5DEFF);display:flex;align-items:center;justify-content:center;font-size:28px}
+.podcast-info{flex:1;min-width:0}
+.podcast-name{font-size:14px;font-weight:700;margin-bottom:2px}
+.podcast-meta{font-size:11px;color:var(--text-light);margin-bottom:4px}
+.podcast-desc{font-size:12px;color:var(--text-light);line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.podcast-play{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#FF8FA3,#FFB6C1);color:#fff;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.review-grid{display:grid;grid-template-columns:1fr;gap:14px}
+.review-card{background:#fff;border-radius:14px;padding:20px;border:1px solid var(--line);border-left:6px solid var(--primary)}
+.review-card.r2{border-left-color:var(--accent)}
+.review-card.r3{border-left-color:var(--success)}
+.review-icon{font-size:24px;margin-bottom:6px}
+.review-title{font-size:16px;font-weight:700;margin-bottom:4px}
+.review-tip{font-size:12px;color:var(--text-light);margin-bottom:12px}
+.review-card textarea{width:100%;min-height:80px;padding:10px 12px;background:var(--bg-soft);border-radius:10px;line-height:1.7;font-size:13px;resize:vertical}
+.rewards-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px;margin-top:10px}
+.wish-card{background:#fff;border-radius:14px;padding:14px;border:2px solid var(--line);text-align:center;transition:all .2s;cursor:pointer}
+.wish-card.exchangeable{border-color:var(--gold);box-shadow:0 4px 14px rgba(255,215,0,.2)}
+.wish-card.exchanged{opacity:.5;background:var(--bg-soft)}
+.wish-emoji{font-size:36px;margin-bottom:6px}
+.wish-name{font-size:13px;font-weight:600;margin-bottom:4px}
+.wish-cost{font-size:12px;color:var(--primary);font-weight:700;display:flex;align-items:center;justify-content:center;gap:3px}
+.history-item{background:#fff;padding:10px 12px;border-radius:10px;margin-bottom:6px;display:flex;align-items:center;gap:10px;font-size:12px}
+.history-coin{font-weight:700;color:var(--primary);font-variant-numeric:tabular-nums}
+.history-coin.minus{color:#E26D5C}
+.history-coin.plus{color:#2D8659}
+.modal-mask{position:fixed;inset:0;background:rgba(92,74,58,.4);display:none;align-items:center;justify-content:center;z-index:999;padding:20px;backdrop-filter:blur(4px)}
+.modal-mask.show{display:flex;animation:fadeIn .2s}
+.modal{background:#fff;border-radius:20px;padding:24px;max-width:400px;width:100%;max-height:80vh;overflow-y:auto;animation:popIn .3s;position:relative}
+@keyframes popIn{from{transform:scale(.8);opacity:0}to{transform:scale(1);opacity:1}}
+.modal h3{font-size:18px;font-weight:700;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.modal-close{position:absolute;right:14px;top:14px;width:30px;height:30px;border-radius:50%;background:var(--bg-soft);display:flex;align-items:center;justify-content:center;cursor:pointer}
+.toast{position:fixed;top:30px;left:50%;transform:translateX(-50%) translateY(-100px);background:rgba(92,74,58,.9);color:#fff;padding:10px 20px;border-radius:24px;font-size:13px;z-index:9999;transition:transform .3s;backdrop-filter:blur(8px)}
+.toast.show{transform:translateX(-50%) translateY(0)}
+.mask{position:fixed;inset:0;background:rgba(0,0,0,.3);z-index:99;display:none}
+.mask.show{display:block}
+@media (max-width:768px){
+  #sidebar{position:fixed;left:-260px;top:0;bottom:0;z-index:100;transition:left .3s;box-shadow:0 0 30px rgba(0,0,0,.1)}
+  #sidebar.open{left:0}
+  .topbar{display:flex}
+  .page{padding:16px 14px 40px}
+  .page-head h1{font-size:22px}
+  .grid-2,.grid-3,.grid-4{grid-template-columns:1fr 1fr}
+  .book-grid{grid-template-columns:1fr 1fr}
+  .modal-mask{align-items:flex-end;padding:0}
+  .modal{border-radius:20px 20px 0 0;max-height:90vh}
+  .splash-time{font-size:38px}
+  .splash-title{font-size:24px}
+  .splash-mascot{width:130px;height:130px;font-size:70px}
+}
+@media (min-width:769px){
+  .mask{display:none !important}
+  .topbar{display:none !important}
+}
+.mb-0{margin-bottom:0}
+.mb-1{margin-bottom:8px}
+.mb-2{margin-bottom:14px}
+.mb-3{margin-bottom:20px}
+.mt-1{margin-top:8px}
+.mt-2{margin-top:14px}
+.mt-3{margin-top:20px}
+.tc{text-align:center}
+.flex{display:flex;gap:8px;align-items:center}
+.between{justify-content:space-between}
+.wrap{flex-wrap:wrap}
+.muted{color:var(--text-light)}
+.tiny{font-size:11px}
+.bold{font-weight:700}
+.hidden{display:none !important}
+.empty-state{text-align:center;padding:40px 20px;color:var(--text-light)}
+.empty-state .ico{font-size:48px;margin-bottom:8px;opacity:.5}
+.empty-state p{font-size:13px}
+
+
+
+/* === 自定义头像 === */
+/* === 自定义头像 === */
+.splash-mascot{cursor:pointer;overflow:hidden;position:relative}
+.splash-mascot .avatar-ph{font-size:88px;line-height:160px;text-align:center}
+.avatar-ph-sm{font-size:22px;line-height:42px;text-align:center}
+.splash-mascot .avatar-img{width:100%;height:100%;object-fit:cover;display:block}
+.brand-icon,.topbar-icon{cursor:pointer;overflow:hidden}
+.brand-icon .avatar-img,.topbar-icon .avatar-img{width:100%;height:100%;object-fit:cover;display:block}
+.avatar-edit-tip{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);font-size:12px;color:#fff;background:rgba(255,107,138,.78);padding:3px 12px;border-radius:12px;white-space:nowrap;opacity:0;transition:opacity .25s}
+.splash-mascot:hover .avatar-edit-tip{opacity:1}
+.brand-icon{border-radius:50%!important}
+.topbar-icon{border-radius:50%!important}
+
+/* === 播客样式 === */
+.podcast-card{display:flex;gap:12px;background:#fff;border-radius:14px;padding:14px;margin-bottom:12px;border:1px solid var(--line);transition:all .2s;cursor:pointer}
+.podcast-card:hover{box-shadow:var(--shadow);transform:translateY(-2px)}
+.podcast-cover{width:64px;height:64px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:32px;flex-shrink:0;background:linear-gradient(135deg,#FFE5EC,#FFF0E5)}
+.podcast-body{flex:1;min-width:0}
+.podcast-name{font-size:15px;font-weight:700;color:var(--text);margin-bottom:4px;line-height:1.3}
+.podcast-host{font-size:12px;color:var(--text-light);margin-bottom:4px}
+.podcast-desc{font-size:12px;color:var(--text-light);line-height:1.5;margin-bottom:6px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.podcast-tags{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.podcast-tags a{font-size:11px;padding:3px 8px;background:linear-gradient(135deg,#FFE5EC,#FFF8E7);color:var(--primary);border-radius:8px;text-decoration:none;font-weight:600}
+.podcast-tags a.video{background:linear-gradient(135deg,#B5DEFF,#E5F4FF);color:#4A8BC2}
+.podcast-tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px}
+.podcast-tabs::-webkit-scrollbar{display:none}
+.podcast-tab{padding:6px 14px;background:#FFF8E7;border-radius:14px;font-size:12px;color:var(--text-light);cursor:pointer;white-space:nowrap;border:1px solid var(--line)}
+.podcast-tab.active{background:linear-gradient(135deg,#FF8FA3,#FFB5C5);color:#fff;font-weight:600;border-color:transparent}
+.podcast-featured{background:linear-gradient(135deg,#FFE5EC,#FFF0E5);border:2px solid #FFB5C5;border-radius:16px;padding:18px;margin-bottom:14px;position:relative;overflow:hidden}
+.podcast-featured::before{content:'';position:absolute;top:-30px;right:-30px;width:100px;height:100px;background:radial-gradient(circle,rgba(255,143,163,.2),transparent);border-radius:50%}
+
+/* === 体重日历cell === */
+.weight-cell{cursor:pointer;position:relative}
+.weight-cell:hover{transform:scale(1.05);z-index:2}
+.weight-cell .cell-wt{position:absolute;bottom:2px;right:3px;font-size:9px;font-weight:700;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.3)}
+.weight-cell .cell-day{font-size:11px;font-weight:600}
+
+
+@keyframes floatSlow{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-20px) rotate(3deg)}}
+.splash{position:relative}
+
+</style>
+</head>
+<body>
+
+<input type="file" id="avatarFileInput" accept="image/*" style="display:none" onchange="handleAvatarUpload(event)">
+  <div id="splash">
+  <div class="splash-bg"></div>
+  <div class="splash-mascot" id="splashAvatarBox" onclick="uploadAvatar()" title="点击更换头像">
+    <div class="avatar-ph">🍡</div>
+    <div class="avatar-edit-tip">📷 点击更换头像</div>
+  </div>
+  <div class="splash-date" id="spDate"></div>
+  <div class="splash-time" id="spTime">00:00:00</div>
+  <div class="splash-title">🌸 蕊子星球联络基站</div>
+  <div class="splash-sub">嗨,欢迎星星大魔王 🪐</div>
+  <div class="splash-quote" id="spQuote">每一份小坚持,都在为未来的你攒力气。</div>
+  <button class="splash-btn" onclick="enterApp()">启 动</button>
+  <div class="splash-hint">— 用心生活,慢慢长大 —</div>
+</div>
+
+<div class="mask" id="mask" onclick="toggleSidebar()"></div>
+
+<div id="app">
+
+  <aside id="sidebar">
+    <div class="brand">
+      <div class="brand-icon" id="brandAvatarBox" onclick="uploadAvatar()" title="点击更换头像"><div class="avatar-ph-sm">🍡</div></div>
+      <div class="brand-text">蕊子星球<small>联络基站 · Ruistar</small></div>
+    </div>
+    <div class="nav-section">🌸 我的日常</div>
+    <div class="nav-item active" data-page="today"><span class="nav-icon">📅</span><span>今日计划</span></div>
+    <div class="nav-item" data-page="reading"><span class="nav-icon">📖</span><span>阅读打卡</span></div>
+    <div class="nav-item" data-page="diary"><span class="nav-icon">✏️</span><span>日记输出</span></div>
+    <div class="nav-item" data-page="english"><span class="nav-icon">🔤</span><span>英语练习</span></div>
+    <div class="nav-item" data-page="admin"><span class="nav-icon">📰</span><span>行政写作</span></div>
+    <div class="nav-item" data-page="life"><span class="nav-icon">🌿</span><span>好好生活</span></div>
+    <div class="nav-item" data-page="finance"><span class="nav-icon">💰</span><span>理财记账</span></div>
+    <div class="nav-section">🌟 兴趣成长</div>
+    <div class="nav-item" data-page="podcast"><span class="nav-icon">🎙️</span><span>播客</span></div>
+    <div class="nav-item" data-page="hobby"><span class="nav-icon">🎨</span><span>爱好练习</span></div>
+    <div class="nav-item" data-page="ai"><span class="nav-icon">🤖</span><span>AI学习</span></div>
+    <div class="nav-section">🍭 复盘激励</div>
+    <div class="nav-item" data-page="review"><span class="nav-icon">🌙</span><span>今日复盘</span></div>
+    <div class="nav-item" data-page="rewards"><span class="nav-icon">🎁</span><span>心愿与金币</span></div>
+    <div class="sidebar-foot">v1.0 · 治愈每一天</div>
+  </aside>
+
+  <main id="content">
+    <div class="topbar">
+      <button class="menu-btn" onclick="toggleSidebar()">☰</button>
+      <div class="topbar-icon" id="topbarAvatarBox" onclick="uploadAvatar()" title="点击更换头像"><div class="avatar-ph-sm">🍡</div></div>
+      <div class="topbar-title" id="topbarTitle">今日计划</div>
+      <div class="topbar-actions">
+        <div class="coin-pill" onclick="navTo('rewards')">💰 <span id="coinTop">0</span></div>
+      </div>
+    </div>
+
+    <!-- ============== 今日计划 ============== -->
+    <section class="page active" data-page="today">
+      <div class="page-head">
+        <h1>📅 今日计划</h1>
+        <div class="sub">🌷 <span id="todayDate"></span> · 第 <span id="dayOfYear"></span> 天</div>
+      </div>
+      <div class="tips-box">
+        <div class="card-title">💡 今日小记 Tips</div>
+        <div class="muted tiny" style="margin-top:4px">把一闪而过的念头写下来,留住今天的自己～</div>
+        <div class="tips-input">
+          <input class="input" id="tipInput" placeholder="此刻想记点什么…" maxlength="200">
+          <button class="btn btn-primary" onclick="addTip()">写下</button>
+        </div>
+        <div class="tips-list" id="tipsList"></div>
+      </div>
+      <div class="card">
+        <div class="card-head">
+          <div class="card-title"><span class="ico">🎯</span> 今日三个小任务</div>
+          <button class="btn btn-soft btn-sm" onclick="refreshTasks()">🔄 换一批</button>
+        </div>
+        <div class="muted tiny mb-2">完成所有任务,即可获得 <b>3 金币</b> 奖励 ✨</div>
+        <div id="taskList"></div>
+      </div>
+      <div class="card">
+        <div class="card-title mb-2"><span class="ico">✨</span> 每日精选</div>
+        <div class="row" style="gap:14px">
+          <div class="col">
+            <div class="tag blue mb-1">🌍 全球热点</div>
+            <div id="globalNews"></div>
+          </div>
+          <div class="col">
+            <div class="tag pink mb-1">🎨 审美风向</div>
+            <div id="aestheticNews"></div>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-head">
+          <div class="card-title"><span class="ico">📡</span> 今日热点推送</div>
+          <span class="card-sub">实时更新</span>
+        </div>
+        <div id="hotNewsList"></div>
+      </div>
+    </section>
+
+    <!-- ============== 阅读打卡 ============== -->
+    <section class="page" data-page="reading">
+      <div class="page-head">
+        <h1>📖 阅读打卡</h1>
+        <div class="sub">🌷 一本一本,慢慢读,慢慢变成自己喜欢的样子</div>
+      </div>
+      <div class="card">
+        <div class="card-head">
+          <div class="card-title"><span class="ico">📝</span> 打卡记录</div>
+          <button class="btn btn-primary btn-sm" onclick="openReadModal()">+ 新增打卡</button>
+        </div>
+        <div class="row mb-2">
+          <div class="col"><div class="input" style="background:#fff"><input id="readBook" placeholder="书名" style="width:100%"></div></div>
+          <div class="col"><div class="input" style="background:#fff"><input id="readAuthor" placeholder="作者" style="width:100%"></div></div>
+        </div>
+        <div class="grid-3 mb-2">
+          <div class="input" style="background:#fff"><input id="readDate" type="date" style="width:100%"></div>
+          <div class="input" style="background:#fff"><input id="readTotal" type="number" placeholder="总页数" style="width:100%"></div>
+          <div class="input" style="background:#fff"><input id="readCur" type="number" placeholder="读到页" style="width:100%"></div>
+        </div>
+        <textarea class="textarea mb-2" id="readNote" placeholder="✍️ 今日读后感 / 一句话感想…"></textarea>
+        <button class="btn btn-primary btn-block" onclick="addReading()">📮 保存今日打卡</button>
+      </div>
+      <div class="card">
+        <div class="card-head">
+          <div class="card-title"><span class="ico">📊</span> 打卡统计</div>
+          <span class="card-sub" id="readStatsText"></span>
+        </div>
+        <div class="cal-stats">
+          <div class="stat-box"><div class="stat-num" id="rsTotal">0</div><div class="stat-label">总打卡</div></div>
+          <div class="stat-box"><div class="stat-num" id="rsDays">0</div><div class="stat-label">连续天</div></div>
+          <div class="stat-box"><div class="stat-num" id="rsBooks">0</div><div class="stat-label">在读书</div></div>
+          <div class="stat-box"><div class="stat-num" id="rsPages">0</div><div class="stat-label">累计页</div></div>
+        </div>
+        <div style="font-size:12px;color:var(--text-light);margin-top:14px;display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center">
+          <div class="cal-head">日</div><div class="cal-head">一</div><div class="cal-head">二</div><div class="cal-head">三</div><div class="cal-head">四</div><div class="cal-head">五</div><div class="cal-head">六</div>
+        </div>
+        <div class="calendar" id="readCal"></div>
+      </div>
+      <div class="card">
+        <div class="card-title mb-2"><span class="ico">📚</span> 打卡明细</div>
+        <div style="overflow-x:auto">
+        <table class="reading-table">
+          <thead><tr><th>书名</th><th>作者</th><th>日期</th><th>总页</th><th>读到</th><th>天数</th></tr></thead>
+          <tbody id="readTable"></tbody>
+        </table>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title mb-2"><span class="ico">📖</span> 每日阅读推荐</div>
+        <div class="muted tiny mb-2">🍡 编辑精选 · 每天一本治愈系</div>
+        <div class="book-grid" id="bookGrid"></div>
+      </div>
+    </section>
+
+    <!-- ============== 日记输出 ============== -->
+    <section class="page" data-page="diary">
+      <div class="page-head">
+        <h1>✏️ 日记输出</h1>
+        <div class="sub">🌷 用文字和照片,把今天过成诗</div>
+      </div>
+      <div class="card">
+        <div class="card-title mb-2"><span class="ico">📷</span> 写一篇今日日记</div>
+        <div class="grid-2 mb-2">
+          <div class="input" style="background:#fff"><input id="diaryDate" type="date" style="width:100%"></div>
+          <div class="input" style="background:#fff"><input id="diaryMood" placeholder="今天的心情 ☀️" style="width:100%"></div>
+        </div>
+        <div class="photo-grid" id="photoGrid">
+          <label class="photo-item photo-add" for="photoInput">+</label>
+        </div>
+        <input type="file" id="photoInput" accept="image/*" multiple style="display:none" onchange="addPhoto(event)">
+        <textarea class="textarea mt-2" id="diaryText" placeholder="✍️ 今天发生了什么?有什么小确幸或小烦恼?…"></textarea>
+        <button class="btn btn-primary btn-block mt-2" onclick="saveDiary()">💾 保存日记</button>
+      </div>
+      <div class="card">
+        <div class="card-title mb-2"><span class="ico">📚</span> 我的日记本</div>
+        <div id="diaryList"></div>
+      </div>
+    </section>
+
+    <!-- ============== 英语练习 ============== -->
+    <section class="page" data-page="english">
+      <div class="page-head">
+        <h1>🔤 英语练习</h1>
+        <div class="sub">🌷 每天 20 词 · 从小学到考研 · 慢慢来比较快</div>
+      </div>
+      <div class="card">
+        <div class="card-title mb-1"><span class="ico">📈</span> 学习阶段</div>
+        <div class="muted tiny mb-2">完成当前阶段全部单词后,自动进入下一阶段～</div>
+        <div class="stage-bar" id="stageBar"></div>
+        <div class="muted tiny" id="stageProgress"></div>
+      </div>
+      <div class="card">
+        <div class="mode-tabs">
+          <div class="mode-tab active" data-mode="learn">📖 单词学习</div>
+          <div class="mode-tab" data-mode="dictation">✍️ 默写练习</div>
+          <div class="mode-tab" data-mode="sentence">📚 长难句</div>
+        </div>
+        <div id="englishArea"></div>
+      </div>
+    </section>
+
+    <!-- ============== 行政写作 ============== -->
+    <section class="page" data-page="admin">
+      <div class="page-head">
+        <h1>📰 行政写作</h1>
+        <div class="sub">🌷 每天读一篇,笔头自然有力量</div>
+      </div>
+      <div class="card">
+        <div class="card-head">
+          <div class="card-title"><span class="ico">📰</span> 今日人民日报评论员文章</div>
+          <span class="tag pink">每日更新</span>
+        </div>
+        <div class="article-card">
+          <div class="article-meta">
+            <span class="tag pink">📅 今日推荐</span>
+            <span class="tag gold">⭐ 编辑精选</span>
+            <span class="tag blue">🔗 原文链接</span>
+          </div>
+          <div class="article-title" id="rmTitle"></div>
+          <div class="article-body" id="rmBody"></div>
+          <a class="article-link" id="rmLink" href="#" target="_blank">🔗 阅读原文 →</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title mb-2"><span class="ico">🌐</span> 今日新闻汇总</div>
+        <div id="adminNews"></div>
+      </div>
+      <div class="card">
+        <div class="card-title mb-2"><span class="ico">📋</span> 办公室行政写作模板</div>
+        <div class="muted tiny mb-2">点击查看模板,可复制使用</div>
+        <div class="template-grid" id="templateGrid"></div>
+      </div>
+      <div class="card">
+        <div class="card-title mb-2"><span class="ico">✨</span> 金句与素材库</div>
+        <ul class="gold-list" id="goldList"></ul>
+      </div>
+      <div class="card">
+        <div class="card-title mb-2"><span class="ico">🎬</span> 推送视频</div>
+        <div id="adminVideos"></div>
+      </div>
+      <div class="card">
+        <div class="card-title mb-2"><span class="ico">📝</span> 我的笔记</div>
+        <textarea class="textarea" id="adminNote" placeholder="✍️ 今日学习笔记 / 摘抄金句 / 写作灵感…"></textarea>
+        <button class="btn btn-primary btn-block mt-2" onclick="saveAdminNote()">💾 保存笔记</button>
+      </div>
+    </section>
+
+    <!-- ============== 好好生活 ============== -->
+    <section class="page" data-page="life">
+      <div class="page-head">
+        <h1>🌿 好好生活</h1>
+        <div class="sub">🌷 吃饭、睡觉、运动,把日子过成喜欢的样子</div>
+      </div>
+      <div class="card">
+        <div class="card-title mb-2"><span class="ico">⚡</span> 今日状态速记</div>
+        <div class="grid-2 mb-2">
+          <div>
+            <div class="muted tiny mb-1">🌅 体重(早/晚)kg</div>
+            <div class="row" style="gap:6px">
+              <div class="input" style="background:#fff"><input id="wMorn" type="number" step="0.1" placeholder="早" style="width:100%"></div>
+              <div class="input" style="background:#fff"><input id="wEve" type="number" step="0.1" placeholder="晚" style="width:100%"></div>
+            </div>
+          </div>
+          <div>
+            <div class="muted tiny mb-1">💆 压力值(1-5)</div>
+            <div class="row" id="stressInput">
+              <button class="btn btn-soft btn-sm" data-stress="1">😌</button>
+              <button class="btn btn-soft btn-sm" data-stress="2">🙂</button>
+              <button class="btn btn-soft btn-sm" data-stress="3">😐</button>
+              <button class="btn btn-soft btn-sm" data-stress="4">😣</button>
+              <button class="btn btn-soft btn-sm" data-stress="5">😫</button>
+            </div>
+          </div>
+        </div>
+        <div class="muted tiny mb-1">😊 今日心情(1-5)</div>
+        <div class="row mb-2" id="moodInput">
+          <button class="btn btn-soft btn-sm" data-mood="1">😢 难过</button>
+          <button class="btn btn-soft btn-sm" data-mood="2">😐 一般</button>
+          <button class="btn btn-soft btn-sm" data-mood="3">🙂 还行</button>
+          <button class="btn btn-soft btn-sm" data-mood="4">😊 不错</button>
+          <button class="btn btn-soft btn-sm" data-mood="5">🥰 超棒</button>
+        </div>
+        <button class="btn btn-primary btn-block" onclick="saveLifeState()">💾 保存今日状态</button>
+      </div>
+      <div class="card">
+        <div class="card-title mb-2"><span class="ico">📈</span> 体重变化(近 30 天)</div>
+        <canvas class="weight-chart" id="weightChart"></canvas>
+        <div class="muted tiny mt-1" id="weightSuggest"></div>
+      </div>
+      <div class="card">
+        <div class="card-title mb-2"><span class="ico">📅</span> 体重日历 · 月度</div>
+        <div class="flex between mb-1">
+          <button class="btn btn-soft btn-sm" onclick="changeWeightMonth(-1)">‹ 上月</button>
+          <b id="weightMonthLabel"></b>
+          <button class="btn btn-soft btn-sm" onclick="changeWeightMonth(1)">下月 ›</button>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:4px;font-size:11px;text-align:center;color:var(--text-light);font-weight:600;padding:6px 0">
+          <div>日</div><div>一</div><div>二</div><div>三</div><div>四</div><div>五</div><div>六</div>
+        </div>
+        <div class="calendar" id="weightCal"></div>
+        <div class="macro-legend" style="margin-top:10px;justify-content:center">
+          <span class="l-c">偏轻</span>
+          <span class="l-p">平稳</span>
+          <span class="l-f">略高</span>
+          <span>偏高</span>
+        </div>
+        <div class="muted tiny mt-1" style="text-align:center">点格子查看当日体重</div>
+      </div>
+      <div class="card">
+        <div class="card-title mb-2"><span class="ico">📅</span> 月度心情日历</div>
+        <div class="flex between mb-1">
+          <button class="btn btn-soft btn-sm" onclick="changeMoodMonth(-1)">‹ 上月</button>
+          <b id="moodMonthLabel"></b>
+          <button class="btn btn-soft btn-sm" onclick="changeMoodMonth(1)">下月 ›</button>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:4px;font-size:11px;text-align:center;color:var(--text-light);font-weight:600;padding:6px 0">
+          <div>日</div><div>一</div><div>二</div><div>三</div><div>四</div><div>五</div><div>六</div>
+        </div>
+        <div class="calendar" id="moodCal"></div>
+        <div class="macro-legend" style="margin-top:10px;justify-content:center">
+          <span class="l-c">难过</span>
+          <span class="l-p">一般</span>
+          <span class="l-f">还行</span>
+          <span>不错</span>
+          <span>超棒</span>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title mb-2"><span class="ico">🏃</span> 运动打卡</div>
+        <div class="grid-2 mb-2">
+          <div class="input" style="background:#fff"><input id="exName" placeholder="运动名称(如:跑步)" style="width:100%"></div>
+          <div class="input" style="background:#fff"><input id="exDur" type="number" placeholder="时长(分钟)" style="width:100%"></div>
+        </div>
+        <div class="muted tiny mb-1">运动类型</div>
+        <div class="row mb-2" id="exType">
+          <button class="btn btn-soft btn-sm" data-ex="有氧">🫀 有氧</button>
+          <button class="btn btn-soft btn-sm" data-ex="无氧">💪 无氧</button>
+        </div>
+        <button class="btn btn-primary btn-block" onclick="addExercise()">🏁 完成打卡</button>
+        <div class="divider"></div>
+        <div class="flex between mb-1">
+          <button class="btn btn-soft btn-sm" onclick="changeExMonth(-1)">‹ 上月</button>
+          <b id="exMonthLabel"></b>
+          <button class="btn btn-soft btn-sm" onclick="changeExMonth(1)">下月 ›</button>
+        </div>
+        <div class="cal-stats">
+          <div class="stat-box"><div class="stat-num" id="exDays">0</div><div class="stat-label">运动天</div></div>
+          <div class="stat-box"><div class="stat-num" id="exTotal">0</div><div class="stat-label">总时长(分)</div></div>
+          <div class="stat-box"><div class="stat-num" id="exAvg">0</div><div class="stat-label">日均(分)</div></div>
+          <div class="stat-box"><div class="stat-num" id="exTypes">0</div><div class="stat-label">运动类型</div></div>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:4px;font-size:11px;text-align:center;color:var(--text-light);font-weight:600;padding:6px 0">
+          <div>日</div><div>一</div><div>二</div><div>三</div><div>四</div><div>五</div><div>六</div>
+        </div>
+        <div class="calendar" id="exCal"></div>
+      </div>
+      <div class="card">
+        <div class="card-title mb-2"><span class="ico">🍱</span> 饮食记录</div>
+        <div class="grid-3 mb-2">
+          <div class="input" style="background:#fff"><input id="foodName" placeholder="食物" style="width:100%"></div>
+          <div class="input" style="background:#fff"><input id="foodAmt" type="number" placeholder="克数" style="width:100%"></div>
+          <div class="input" style="background:#fff"><input id="foodCal" type="number" placeholder="热量(kcal)" style="width:100%"></div>
+        </div>
+        <div class="grid-3 mb-2">
+          <div class="input" style="background:#fff"><input id="foodC" type="number" placeholder="碳水(g)" style="width:100%"></div>
+          <div class="input" style="background:#fff"><input id="foodP" type="number" placeholder="蛋白质(g)" style="width:100%"></div>
+          <div class="input" style="background:#fff"><input id="foodF" type="number" placeholder="膳食纤维(g)" style="width:100%"></div>
+        </div>
+        <button class="btn btn-primary btn-block" onclick="addFood()">🍽️ 添加食物</button>
+        <div class="divider"></div>
+        <div class="muted tiny mb-1">今日摄入</div>
+        <div class="macro-bar">
+          <div class="macro-c" id="barC" style="width:33%"></div>
+          <div class="macro-p" id="barP" style="width:33%"></div>
+          <div class="macro-f" id="barF" style="width:33%"></div>
+        </div>
+        <div class="macro-legend" style="justify-content:space-between">
+          <span class="l-c">碳水 <b id="totalC">0</b>g</span>
+          <span class="l-p">蛋白 <b id="totalP">0</b>g</span>
+          <span class="l-f">纤维 <b id="totalF">0</b>g</span>
+        </div>
+        <div class="flex between mt-2">
+          <div class="muted tiny">总热量</div>
+          <b style="color:var(--primary);font-size:18px" id="totalCal">0</b>
+          <div class="muted tiny">kcal</div>
+        </div>
+        <div class="divider"></div>
+        <div style="overflow-x:auto">
+          <table class="food-table">
+            <thead><tr><th>食物</th><th>克</th><th>热量</th><th>碳水</th><th>蛋白</th><th>纤维</th><th></th></tr></thead>
+            <tbody id="foodList"></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title mb-2"><span class="ico">📚</span> 好好生活 · 阅读推荐</div>
+        <div class="book-grid" id="lifeBookGrid"></div>
+      </div>
+    </section>
+
+    <!-- ============== 理财记账 ============== -->
+    <section class="page" data-page="finance">
+      <div class="page-head">
+        <h1>💰 理财记账</h1>
+        <div class="sub">🌷 每一笔都清清楚楚,每一周都有数</div>
+      </div>
+      <div class="account-tabs" id="accountTabs"></div>
+      <div class="account-card" id="accountCard">
+        <div class="account-name" id="accName"></div>
+        <div class="account-balance" id="accBalance">¥0</div>
+        <div class="account-meta" id="accMeta"></div>
+      </div>
+      <div class="finance-summary">
+        <div class="fs-box"><div class="fs-num in" id="weekIn">¥0</div><div class="fs-label">本周收入</div></div>
+        <div class="fs-box"><div class="fs-num out" id="weekOut">¥0</div><div class="fs-label">本周支出</div></div>
+        <div class="fs-box"><div class="fs-num" id="weekNet">¥0</div><div class="fs-label">本周结余</div></div>
+      </div>
+      <div class="card">
+        <div class="card-title mb-2"><span class="ico">➕</span> 记一笔</div>
+        <div class="row mb-2">
+          <div class="col"><select class="select" id="finType"><option value="out">支出</option><option value="in">收入</option></select></div>
+          <div class="col"><div class="input" style="background:#fff"><input id="finAmt" type="number" placeholder="金额" style="width:100%"></div></div>
+        </div>
+        <div class="row mb-2">
+          <div class="col"><div class="input" style="background:#fff"><input id="finName" placeholder="项目" style="width:100%"></div></div>
+          <div class="col"><div class="input" style="background:#fff"><input id="finPurpose" placeholder="用途" style="width:100%"></div></div>
+        </div>
+        <button class="btn btn-primary btn-block" onclick="addFinance()">💾 保存记录</button>
+      </div>
+      <div class="card">
+        <div class="card-title mb-2"><span class="ico">📋</span> <span id="finListTitle">交易明细</span></div>
+        <div class="finance-list" id="financeList"></div>
+      </div>
+    </section>
+
+    <!-- ============== 播客 ============== -->
+    <section class="page" data-page="podcast">
+      <div class="page-head">
+        <h1>🎙️ 播客</h1>
+        <div class="sub">🌷 听有深度的人讲有意思的事</div>
+      </div>
+      <div class="card">
+        <div class="card-title mb-2"><span class="ico">✨</span> 今日推荐</div>
+        <div id="podcastToday"></div>
+      </div>
+      <div class="card">
+        <div class="card-title mb-2"><span class="ico">📚</span> 所有播客节目</div>
+        <div class="search-bar mb-2">
+          <input id="podcastSearch" placeholder="🔍 搜索:无聊斋/岩中花述/慢谈/文化有限…" oninput="renderPodcasts()">
+          <button onclick="renderPodcasts()">搜索</button>
+        </div>
+        <div class="tab-bar mb-2" id="podcastTabs"></div>
+        <div id="podcastList"></div>
+      </div>
+      <div class="card">
+        <div class="card-title mb-2"><span class="ico">🎬</span> 视频感悟记录</div>
+        <div class="input mb-2" style="background:#fff"><input id="vlogLink" placeholder="🔗 视频链接(B站/小宇宙/抖音)" style="width:100%"></div>
+        <div class="input mb-2" style="background:#fff"><input id="vlogTitle" placeholder="标题" style="width:100%"></div>
+        <textarea class="textarea mb-2" id="vlogNote" placeholder="✍️ 听完/看完之后的想法、触动、行动…"></textarea>
+        <button class="btn btn-primary btn-block" onclick="addVlog()">💾 保存感悟</button>
+      </div>
+    </section>
+
+    <!-- ============== 爱好练习 ============== -->
+    <section class="page" data-page="hobby">
+      <div class="page-head">
+        <h1>🎨 爱好练习</h1>
+        <div class="sub">🌷 把喜欢的事,变成擅长的事</div>
+      </div>
+      <div class="search-bar">
+        <input id="hobbySearch" placeholder="🔍 搜索:跳舞 / 钢琴 / 羽毛球 / 游泳 / 剪辑 / AI…" oninput="renderHobbies()">
+        <button onclick="renderHobbies()">搜索</button>
+      </div>
+      <div class="hobby-grid" id="hobbyGrid"></div>
+      <div class="card">
+        <div class="card-head">
+          <div class="card-title"><span class="ico">📋</span> 打卡记录</div>
+          <span class="card-sub" id="hobbyCount"></span>
+        </div>
+        <div id="hobbyLog"></div>
+      </div>
+    </section>
+
+    <!-- ============== AI学习 ============== -->
+    <section class="page" data-page="ai">
+      <div class="page-head">
+        <h1>🤖 AI学习</h1>
+        <div class="sub">🌷 跟 AI 一起,慢慢变聪明</div>
+      </div>
+      <div class="card">
+        <div class="card-title mb-2"><span class="ico">🎙️</span> 播客目录 · 深度聆听</div>
+        <div class="muted tiny mb-2">精选有深度的播客,边走边听</div>
+        <div id="podcastList"></div>
+      </div>
+      <div class="card">
+        <div class="card-title mb-2"><span class="ico">🛠️</span> 技能打卡</div>
+        <div class="search-bar">
+          <input id="skillSearch" placeholder="🔍 搜索技能:Python / Prompt / 写作 / 设计…" oninput="renderSkills()">
+          <button onclick="renderSkills()">搜索</button>
+        </div>
+        <div class="hobby-grid" id="skillGrid"></div>
+      </div>
+    </section>
+
+    <!-- ============== 复盘 ============== -->
+    <section class="page" data-page="review">
+      <div class="page-head">
+        <h1>🌙 今日复盘</h1>
+        <div class="sub">🌷 三个问题,看见今天的自己</div>
+      </div>
+      <div class="review-grid">
+        <div class="review-card r1">
+          <div class="review-icon">✅</div>
+          <div class="review-title">今日完成进度</div>
+          <div class="review-tip">今天做了哪些事?完成了多少?给自己鼓个掌～</div>
+          <textarea id="rv1" placeholder="例如:完成 3 个小任务、背了 20 个单词、读了 30 页书…"></textarea>
+        </div>
+        <div class="review-card r2">
+          <div class="review-icon">⚠️</div>
+          <div class="review-title">遇到问题卡点</div>
+          <div class="review-tip">哪些事没做完?为什么卡住?写下来才有解。</div>
+          <textarea id="rv2" placeholder="例如:下午刷手机太久、运动没坚持…"></textarea>
+        </div>
+        <div class="review-card r3">
+          <div class="review-icon">🌟</div>
+          <div class="review-title">明日优化调整方案</div>
+          <div class="review-tip">明天可以怎么调整?给自己一个可执行的小方案。</div>
+          <textarea id="rv3" placeholder="例如:明天 8 点起床、设置番茄钟、把手机放到看不见的地方…"></textarea>
+        </div>
+      </div>
+      <button class="btn btn-primary btn-block mt-2" onclick="saveReview()">💾 保存今日复盘</button>
+      <div class="card mt-2">
+        <div class="card-title mb-2"><span class="ico">📚</span> 历史复盘</div>
+        <div id="reviewList"></div>
+      </div>
+    </section>
+
+    <!-- ============== 心愿与金币 ============== -->
+    <section class="page" data-page="rewards">
+      <div class="page-head">
+        <h1>🎁 心愿与金币</h1>
+        <div class="sub">🌷 每一枚小金币,都在奖励认真生活的你</div>
+      </div>
+      <div class="card" style="text-align:center;background:linear-gradient(135deg,#FFE5EC,#FFF0E5)">
+        <div style="font-size:50px">💰</div>
+        <div style="font-size:36px;font-weight:800;color:var(--primary)" id="bigCoin">0</div>
+        <div class="muted tiny">我的金币余额</div>
+        <div class="flex between mt-2" style="justify-content:center;gap:20px">
+          <div><b id="streakDays">0</b><div class="muted tiny">连续打卡(天)</div></div>
+          <div><b id="totalEarn">0</b><div class="muted tiny">累计获得</div></div>
+          <div><b id="totalCost">0</b><div class="muted tiny">累计消费</div></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-head">
+          <div class="card-title"><span class="ico">🎁</span> 我的心愿清单</div>
+          <button class="btn btn-primary btn-sm" onclick="openWishModal()">+ 添加心愿</button>
+        </div>
+        <div class="rewards-grid" id="wishGrid"></div>
+      </div>
+      <div class="card">
+        <div class="card-title mb-2"><span class="ico">📊</span> 今日金币获取</div>
+        <div class="muted tiny mb-1">每日上限 10 枚 🌷</div>
+        <div class="grid-2">
+          <div class="stat-box"><div class="stat-num" id="coinTask">0</div><div class="stat-label">3 个小任务</div></div>
+          <div class="stat-box"><div class="stat-num" id="coinMove">0</div><div class="stat-label">运动打卡</div></div>
+          <div class="stat-box"><div class="stat-num" id="coinEng">0</div><div class="stat-label">英语打卡</div></div>
+          <div class="stat-box"><div class="stat-num" id="coinOther">0</div><div class="stat-label">其他任务</div></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title mb-2"><span class="ico">📜</span> 金币收支历史</div>
+        <div id="coinHistory"></div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<div class="modal-mask" id="modal">
+  <div class="modal" id="modalContent"></div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ===== 工具 ===== */
+const KEY = 'xiaowanzi_dashboard_v1';
+const defaultData = {
+  tips:[], tasksDone:{}, readLogs:[], diaries:[], photos:[],
+  englishStage:'primary', englishIdx:0, englishDone:{},
+  adminNotes:'', adminNewsRead:[],
+  moods:{}, stress:{}, weight:{}, exercises:[], foods:[],
+  finance:[], blogDraft:'', vlogs:[], hobbies:[], skills:[],
+  podcasts:[], reviews:{},
+  wishes:[
+    {id:1,name:'一杯奶茶 🧋',cost:5,exchanged:false},
+    {id:2,name:'一本想买的书 📕',cost:30,exchanged:false},
+    {id:3,name:'看一场电影 🎬',cost:50,exchanged:false},
+    {id:4,name:'周末睡到自然醒 😴',cost:20,exchanged:false},
+    {id:5,name:'一份小甜点 🍰',cost:10,exchanged:false}
+  ],
+  coins:0, totalEarn:0, totalCost:0, coinHistory:[],
+  todayCoin:{task:0,move:0,eng:0,other:0},
+  lastCheckin:null, streak:0,
+  currentAccount:'wx',
+  accountBalance:{abc:0,ccb:0,bcm:0,wx:0,zfb:0,cmb:0,'ccb-card':0}
+};
+let data = loadData();
+function loadData(){
+  try{
+    const raw = localStorage.getItem(KEY);
+    if(!raw) return JSON.parse(JSON.stringify(defaultData));
+    return Object.assign(JSON.parse(JSON.stringify(defaultData)), JSON.parse(raw));
+  }catch(e){ return JSON.parse(JSON.stringify(defaultData)); }
+}
+function saveData(){ localStorage.setItem(KEY, JSON.stringify(data)); }
+const $ = s => document.querySelector(s);
+const $$ = s => document.querySelectorAll(s);
+const today = () => new Date().toISOString().slice(0,10);
+function fmtDate(d){ const x=new Date(d); return `${x.getFullYear()}年${x.getMonth()+1}月${x.getDate()}日`; }
+function fmtWeek(d){ const x=new Date(d); const w=['日','一','二','三','四','五','六']; return `周${w[x.getDay()]}`; }
+function toast(msg, ms=2000){
+  const t = $('#toast'); t.textContent = msg; t.classList.add('show');
+  clearTimeout(t._t); t._t = setTimeout(()=>t.classList.remove('show'), ms);
+}
+function weekOfDate(d){
+  const x = new Date(d); const day = x.getDay() || 7;
+  const mon = new Date(x); mon.setDate(x.getDate() - day + 1);
+  const sun = new Date(mon); sun.setDate(mon.getDate() + 6);
+  return [dateOf(mon), dateOf(sun)];
+}
+function dateOf(d){ return new Date(d).toISOString().slice(0,10); }
+function escapeHtml(s){ return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]); }
+
+/* === 自定义头像 === */
+function uploadAvatar(){document.getElementById('avatarFileInput').click()}
+function handleAvatarUpload(e){
+  const f=e.target.files[0];
+  if(!f){return}
+  if(f.size>3*1024*1024){toast('图片太大啦,请选 3MB 以内的图',2500);e.target.value='';return}
+  const reader=new FileReader();
+  reader.onload=function(ev){
+    const d=ev.target.result;
+    try{localStorage.setItem('ruizi_avatar',d)}catch(err){toast('本地存储已满,请清理旧数据后再试',2500);return}
+    applyAvatar(d);
+    toast('头像已更新～🍡',2000);
+  };
+  reader.readAsDataURL(f);
+  e.target.value='';
+}
+function applyAvatar(d){
+  ['splashAvatarBox','brandAvatarBox','topbarAvatarBox'].forEach(function(id){
+    const b=document.getElementById(id);
+    if(!b)return;
+    b.innerHTML='<img class="avatar-img" src="'+d+'" alt="头像">';
+  });
+}
+function clearAvatar(){
+  localStorage.removeItem('ruizi_avatar');
+  ['splashAvatarBox','brandAvatarBox','topbarAvatarBox'].forEach(function(id){
+    const b=document.getElementById(id);
+    if(!b)return;
+    if(id==='splashAvatarBox'){
+      b.innerHTML='<div class="avatar-ph">🍡</div><div class="avatar-edit-tip">📷 点击更换头像</div>';
+    }else{
+      b.innerHTML='<div class="avatar-ph-sm">🍡</div>';
+    }
+  });
+  toast('已恢复默认头像',2000);
+}
+function initAvatar(){
+  const d=localStorage.getItem('ruizi_avatar');
+  if(d){applyAvatar(d)}
+}
+
+/* ===== 启动页 ===== */
+function initSplash(){
+  function tick(){
+    const now = new Date();
+    const w = ['星期日','星期一','星期二','星期三','星期四','星期五','星期六'][now.getDay()];
+    $('#spDate').textContent = `${now.getFullYear()}年${now.getMonth()+1}月${now.getDate()}日 · ${w}`;
+    $('#spTime').textContent = now.toTimeString().slice(0,8);
+  }
+  tick();
+  setInterval(tick, 1000);
+  $('#spQuote').textContent = pickQuote();
+}
+const QUOTES = [
+  '慢慢来,比较快。','每一份小坚持,都在为未来的你攒力气。','今天也要加油鸭 🍡',
+  '把每一个平凡的日子,过成自己想要的样子。','不必跑得很远,慢慢走也挺好。',
+  '做喜欢的事,慢慢来。','吃好睡好,万事都会慢慢好起来。','所有的好,都在路上。',
+  '别急,你已经很棒了。','今天,又是温柔的一天。','认真生活的人,都值得被生活奖励。',
+  '小步前进,也是前进。','善待自己,从好好吃饭开始。','允许自己慢一点,也是一种勇气。',
+  '愿你眼里有光,心中有爱。','心里有暖,眼中有光 🍡',
+  '不必用力证明,好好生活就是答案。','你比你以为的,更接近想要的自己。',
+  '把今天过成你喜欢的样子,明天再说明天的事。'
+];
+function pickQuote(){
+  const d = new Date();
+  const seed = d.getFullYear()*10000 + (d.getMonth()+1)*100 + d.getDate();
+  return QUOTES[seed % QUOTES.length];
+}
+function enterApp(){
+  $('#splash').classList.add('hide');
+  setTimeout(()=>{
+    $('#splash').style.display='none';
+    $('#app').classList.add('show');
+    checkDailyLogin();
+    initAll();
+  }, 800);
+}
+function checkDailyLogin(){
+  const t = today();
+  if(data.lastCheckin !== t){
+    if(data.lastCheckin){
+      const last = new Date(data.lastCheckin);
+      const now = new Date(t);
+      const diff = Math.floor((now - last) / 86400000);
+      if(diff === 1) data.streak = (data.streak||0) + 1;
+      else if(diff > 1) data.streak = 1;
+    } else { data.streak = 1; }
+    data.lastCheckin = t;
+    data.todayCoin = {task:0,move:0,eng:0,other:0};
+    saveData();
+    setTimeout(()=>toast(`🌷 今日已签到 · 连续${data.streak}天`, 2500), 1200);
+  }
+}
+
+/* ===== 导航 ===== */
+const PAGE_LABELS = {today:'今日计划',reading:'阅读打卡',diary:'日记输出',english:'英语练习',admin:'行政写作',life:'好好生活',finance:'理财记账',podcast:'播客',hobby:'爱好练习',ai:'AI学习',review:'今日复盘',rewards:'心愿与金币'};
+function navTo(page){
+  $$('.nav-item').forEach(n => n.classList.toggle('active', n.dataset.page === page));
+  $$('.page').forEach(p => p.classList.toggle('active', p.dataset.page === page));
+  $('#topbarTitle').textContent = PAGE_LABELS[page] || '';
+  $('#content').scrollTop = 0;
+  toggleSidebar(true);
+  onPageEnter(page);
+}
+function toggleSidebar(forceClose){
+  const sb = $('#sidebar');
+  if(forceClose === true) sb.classList.remove('open');
+  else if(forceClose === false) sb.classList.add('open');
+  else sb.classList.toggle('open');
+  $('#mask').classList.toggle('show', sb.classList.contains('open'));
+}
+$$('.nav-item').forEach(n => n.addEventListener('click', () => navTo(n.dataset.page)));
+
+function onPageEnter(page){
+  if(page==='today') renderToday();
+  if(page==='reading') renderReading();
+  if(page==='diary') renderDiary();
+  if(page==='english') renderEnglish();
+  if(page==='admin') renderAdmin();
+  if(page==='life') renderLife();
+  if(page==='finance') renderFinance();
+  if(page==='podcast') renderPodcasts();
+  if(page==='hobby') renderHobbies();
+  if(page==='ai') { renderPodcasts(); renderSkills(); }
+  if(page==='review') renderReview();
+  if(page==='rewards') renderRewards();
+}
+
+/* ===== 通用 ===== */
+function initAll(){
+  $('#todayDate').textContent = fmtDate(new Date()) + ' ' + fmtWeek(new Date());
+  const d = new Date();
+  const start = new Date(d.getFullYear(),0,0);
+  $('#dayOfYear').textContent = Math.floor((d - start)/86400000);
+  $('#diaryDate').value = today();
+  renderTasks();
+  renderTips();
+  renderGlobalNews();
+  renderAestheticNews();
+  renderHotNews();
+  renderCoin();
+  renderHobbies();
+  renderPodcasts();
+  renderSkills();
+}
+function renderCoin(){ $('#coinTop').textContent = data.coins; }
+
+/* ===== 模态框 ===== */
+function showModal(title, html){
+  $('#modalContent').innerHTML = `<div class="modal-close" onclick="closeModal()">✕</div><h3>${title}</h3>${html}`;
+  $('#modal').classList.add('show');
+}
+function closeModal(){ $('#modal').classList.remove('show'); }
+$('#modal').addEventListener('click', e => { if(e.target.id==='modal') closeModal(); });
+
+/* ===== 金币系统 ===== */
+function addCoin(n, type, note){
+  if(data.todayCoin[type] + n > 10) return;
+  data.todayCoin[type] += n;
+  data.coins += n;
+  data.totalEarn += n;
+  data.coinHistory.unshift({time:Date.now(), delta:n, note, type});
+  data.coinHistory = data.coinHistory.slice(0, 100);
+  saveData();
+  renderCoin();
+}
+function costCoin(n, note){
+  if(data.coins < n) return false;
+  data.coins -= n;
+  data.totalCost += n;
+  data.coinHistory.unshift({time:Date.now(), delta:-n, note, type:'cost'});
+  data.coinHistory = data.coinHistory.slice(0, 100);
+  saveData();
+  renderCoin();
+  return true;
+}
+
+/* ===== 今日计划 ===== */
+const TASK_POOL = [
+  {name:'喝够 8 杯水 💧'},{name:'早睡 10 分钟 🌙'},{name:'整理桌面 🧹'},
+  {name:'给家人打个电话 📞'},{name:'记录 3 件感恩的事 🙏'},{name:'散步 15 分钟 🚶'},
+  {name:'吃一个水果 🍎'},{name:'看 5 分钟书 📖'},{name:'整理今天的照片 🖼️'},
+  {name:'写下明天最重要的 3 件事 ✍️'},{name:'冥想 / 深呼吸 5 分钟 🧘'},{name:'给自己做一顿饭 🍳'},
+  {name:'夸夸身边的人 💗'},{name:'整理手机相册 🗂️'},{name:'晒 10 分钟太阳 ☀️'},
+  {name:'写一段日记 ✏️'},{name:'学习 5 个新单词 🔤'},{name:'做一组拉伸 🤸'},
+  {name:'微笑 10 次 😊'},{name:'关掉手机 30 分钟 📵'},
+  {name:'听一首喜欢的歌 🎵'},{name:'买一束小花 🌷'},{name:'给未来的自己写一封信 💌'},
+  {name:'看一部纪录片 🎬'},{name:'做一件一直拖延的小事 ✅'}
+];
+function todaySeed(){
+  const d = new Date();
+  return d.getFullYear()*10000 + (d.getMonth()+1)*100 + d.getDate();
+}
+function pickTasks(){
+  const seed = todaySeed();
+  const arr = [...TASK_POOL];
+  for(let i=arr.length-1;i>0;i--){
+    const j = (seed * (i+1) + i*7) % (i+1);
+    [arr[i],arr[j]] = [arr[j],arr[i]];
+  }
+  return arr.slice(0,3);
+}
+function renderTasks(){
+  const t = today();
+  if(!data.tasksDone[t]) data.tasksDone[t] = [];
+  const tasks = pickTasks();
+  $('#taskList').innerHTML = tasks.map((tk,i)=>{
+    const done = data.tasksDone[t].includes(i);
+    return `<div class="task-card ${done?'done':''}" onclick="toggleTask(${i})">
+      <div class="task-check">${done?'✓':''}</div>
+      <div class="task-info">
+        <div class="task-name">${tk.name}</div>
+        <div class="task-reward">奖励 🪙 1 金币</div>
+      </div>
+    </div>`;
+  }).join('');
+}
+function toggleTask(i){
+  const t = today();
+  if(!data.tasksDone[t]) data.tasksDone[t] = [];
+  const idx = data.tasksDone[t].indexOf(i);
+  if(idx>=0){ data.tasksDone[t].splice(idx,1); }
+  else {
+    if(data.tasksDone[t].length >= 3) return toast('今天 3 个任务已经完成啦～');
+    data.tasksDone[t].push(i);
+    addCoin(1, 'task', '完成小任务');
+    toast('🎉 +1 金币!');
+  }
+  saveData(); renderTasks(); renderCoin();
+}
+function refreshTasks(){
+  data.tasksDone[today()] = [];
+  saveData();
+  renderTasks();
+  toast('🔄 已换一批');
+}
+function addTip(){
+  const v = $('#tipInput').value.trim();
+  if(!v) return;
+  data.tips.unshift({text:v, time:Date.now()});
+  $('#tipInput').value = '';
+  saveData();
+  renderTips();
+}
+function renderTips(){
+  const list = data.tips.slice(0,8);
+  $('#tipsList').innerHTML = list.length ? list.map((t,i)=>`
+    <div class="tip-item">
+      <div>✏️ ${escapeHtml(t.text)}</div>
+      <div class="x" onclick="removeTip(${i})">✕</div>
+    </div>`).join('') : '<div class="muted tiny">还没有记录,试着写一句吧～</div>';
+}
+function removeTip(i){
+  data.tips.splice(i,1); saveData(); renderTips();
+}
+function renderToday(){ renderTips(); renderTasks(); }
+
+const GLOBAL_NEWS = [
+  {src:'BBC 中文', title:'全球气候峰会在新加坡开幕,多国承诺净零目标', desc:'超过 60 个国家代表齐聚一堂…', url:'https://www.bbc.com/zhongwen'},
+  {src:'NYTimes', title:'AI 助手进入课堂:未来教育的新实验', desc:'多所顶尖大学引入 AI 辅导…', url:'https://www.nytimes.com'},
+  {src:'NHK', title:'东京樱花季开启,预计本周末迎来盛开', desc:'今年的樱花比往年早一周…', url:'https://www3.nhk.or.jp/news/'},
+  {src:'Reuters', title:'全球咖啡价格因气候波动再创新高', desc:'巴西干旱导致产量下降…', url:'https://www.reuters.com'},
+  {src:'DW', title:'德国正式启用新一代高铁 ICE 4', desc:'柏林至慕尼黑缩短至 3 小时…', url:'https://www.dw.com'},
+  {src:'The Guardian', title:'联合国发布年度可持续发展报告', desc:'多国在减贫方面取得新进展…', url:'https://www.theguardian.com'}
+];
+const AESTHETIC_NEWS = [
+  {src:'VOGUE', title:'2026 春夏十大流行色:蜜桃粉成主角', desc:'从时装周看色彩趋势…', url:'https://www.vogue.com'},
+  {src:'Wallpaper*', title:'包豪斯 2.0:极简主义的当代复兴', desc:'设计师们如何重新诠释包豪斯…', url:'https://www.wallpaper.com'},
+  {src:'Kinfolk', title:'慢生活的回归:日式侘寂美学再流行', desc:'不完美的美如何治愈现代人…', url:'https://www.kinfolk.com'},
+  {src:'Designboom', title:'米兰设计周:可持续材料成为新主流', desc:'从家具到服装的环保创新…', url:'https://www.designboom.com'},
+  {src:'Casa Brutus', title:'日本家居:把"小"过成"好"', desc:'6 坪公寓的极致收纳美学…', url:'https://casabrutus.com'},
+  {src:'Yellowtrace', title:'陶瓷器物的温度:手作之美回潮', desc:'一场关于质朴工艺的复兴…', url:'https://www.yellowtrace.com.au'}
+];
+const HOT_NEWS = [
+  {src:'人民日报', title:'《求是》杂志发表重要文章', url:'http://www.qstheory.cn', desc:'深入学习最新理论…'},
+  {src:'新华网', title:'神舟二十一号载人飞船成功对接', url:'http://www.xinhuanet.com', desc:'我国航天事业再上新台阶…'},
+  {src:'央视新闻', title:'全国秋粮收购工作全面展开', url:'https://news.cctv.com', desc:'多措并举保障农民收益…'},
+  {src:'中国日报', title:'数字经济规模再创新高', url:'https://www.chinadaily.com.cn', desc:'产业升级带动就业…'},
+  {src:'澎湃新闻', title:'多地迎来最美秋色', url:'https://www.thepaper.cn', desc:'银杏红叶正当观赏期…'},
+  {src:'光明网', title:'人工智能助力传统行业升级', url:'https://www.gmw.cn', desc:'数字化转型新成果…'},
+  {src:'中国新闻网', title:'高铁新线开通运营', url:'https://www.chinanews.com', desc:'出行更便捷…'}
+];
+function newsCard(n){
+  return `<a class="news-card" href="${n.url}" target="_blank" rel="noopener" style="text-decoration:none;color:inherit;display:block">
+    <div class="news-source">${n.src}</div>
+    <div class="news-title">${n.title}</div>
+    <div class="news-desc">${n.desc}</div>
+    <div class="news-link">🔗 前往查看</div>
+  </a>`;
+}
+function renderGlobalNews(){ $('#globalNews').innerHTML = GLOBAL_NEWS.slice(0,3).map(newsCard).join(''); }
+function renderAestheticNews(){ $('#aestheticNews').innerHTML = AESTHETIC_NEWS.slice(0,3).map(newsCard).join(''); }
+function renderHotNews(){ $('#hotNewsList').innerHTML = HOT_NEWS.map(newsCard).join(''); }
+
+/* ===== 阅读打卡 ===== */
+const BOOK_LIB = [
+  {name:'被讨厌的勇气', author:'岸见一郎 / 古贺史健', cover:'🌸', intro:'以哲人与青年对话的方式,讲述阿德勒心理学的核心思想:要获得幸福,就要拥有被讨厌的勇气。', reason:'献给总在"懂事"中委屈自己的你。'},
+  {name:'小王子', author:'圣埃克苏佩里', cover:'🌟', intro:'一部写给大人的童话,关于爱、责任和驯养。', reason:'所有的大人都曾经是小孩。'},
+  {name:'人间草木', author:'汪曾祺', cover:'🌿', intro:'写花草树木、瓜果食物、旧人旧事,朴素中见深情。', reason:'焦虑的时候,最适合看汪老。'},
+  {name:'山茶文具店', author:'小川糸', cover:'✉️', intro:'在镰仓,有一家帮人代笔的山茶文具店,十六封手写信串起四季的温柔。', reason:'慢生活的样本,文字也像茶。'},
+  {name:'生活,是很好玩的', author:'汪曾祺', cover:'🎈', intro:'一位老顽童的日常趣味,吃喝玩乐皆有文章。', reason:'把日子过成段子,是一种能力。'},
+  {name:'我与地坛', author:'史铁生', cover:'🍂', intro:'一个轮椅上的哲人在地坛公园的生死之思。', reason:'所有走不出来的时候,都该读一次。'},
+  {name:'厨房里的人类学家', author:'庄祖宜', cover:'🍳', intro:'一个外交官太太辞职去学料理的真实故事。', reason:'把兴趣变成职业,可以很燃。'},
+  {name:'明天也是小春日和', author:'津端英子 / 津端修一', cover:'🌾', intro:'一对日本夫妇的田园生活,四十年如一日的温柔日常。', reason:'最好的爱情,是一起慢慢变老。'},
+  {name:'偷影子的人', author:'马克·李维', cover:'🌙', intro:'一个总被同学欺负的小男孩,却拥有一双能偷影子的神奇眼睛。', reason:'愿你被世界温柔对待。'},
+  {name:'解忧杂货店', author:'东野圭吾', cover:'📮', intro:'一家神奇的杂货店,连接过去与未来,治愈每一颗迷茫的心。', reason:'所有迷茫都有答案。'},
+  {name:'一个人的好天气', author:'青山七惠', cover:'☁️', intro:'一个打零工女孩的东京漂泊记,日常的轻盈与孤独。', reason:'轻盈的青春叙事。'},
+  {name:'断舍离', author:'山下英子', cover:'🧹', intro:'通过整理物品,理清自己,过上自由舒适的生活。', reason:'少即是多,简单即美。'},
+  {name:'非暴力沟通', author:'马歇尔·卢森堡', cover:'💬', intro:'学会好好说话,是给自己和他人最好的礼物。', reason:'所有关系的问题,都源于沟通。'},
+  {name:'月亮与六便士', author:'毛姆', cover:'🌙', intro:'一个证券经纪人突然抛家弃业去学画画,关于"理想与现实"的极端碰撞。', reason:'总要有人抬头看月亮。'},
+  {name:'百年孤独', author:'加西亚·马尔克斯', cover:'🌵', intro:'一个家族七代人的兴衰,魔幻现实主义代表作。', reason:'所有伟大的家族,都有相似的孤独。'},
+  {name:'小森林', author:'五十岚大介', cover:'🍚', intro:'一个女孩回到乡村,用四季食材治愈自己。', reason:'好好吃饭,就是好好生活。'}
+];
+const LIFE_BOOK_LIB = [
+  {name:'每个人都会死,但我总以为自己不会', author:'Thomas Cathcart / Daniel Klein', cover:'🌌', intro:'一本关于死亡与存在主义的哲学入门。', reason:'想透死亡,才能活得更用力。'},
+  {name:'薄伽梵歌', author:'Vyasa', cover:'🪷', intro:'印度经典,关于行动与放下。', reason:'在快节奏里,找到自己的中心。'},
+  {name:'睡眠革命', author:'尼克·利特尔黑尔斯', cover:'😴', intro:'如何用 90 分钟周期法重塑睡眠。', reason:'睡得好,才有力气过好白天。'},
+  {name:'我们仨', author:'杨绛', cover:'🏠', intro:'一个家庭六十多年的相守与分离。', reason:'家人闲坐,灯火可亲。'},
+  {name:'慢煮生活', author:'林清玄', cover:'🍵', intro:'散文集,关于茶、关于光、关于安静。', reason:'给心留一点慢的余地。'},
+  {name:'浮生六记', author:'沈复', cover:'🌸', intro:'清代文人沈复与芸娘的烟火日常。', reason:'最好的爱情藏在饭里。'},
+  {name:'锻炼', author:'丹尼尔·利伯曼', cover:'💪', intro:'从人类进化史讲运动的意义。', reason:'理解身体,才能好好使用它。'},
+  {name:'你是你吃出来的', author:'夏萌', cover:'🥦', intro:'临床医生讲饮食与健康。', reason:'每一口,都在喂养未来的你。'},
+  {name:'The Blue Zones', author:'Dan Buettner', cover:'🏝️', intro:'全球最长寿地区的饮食与生活方式。', reason:'长命百岁的人,做对了什么?'},
+  {name:'精力管理', author:'吉姆·洛尔 / 托尼·施瓦茨', cover:'⚡', intro:'把精力当作资源去管理。', reason:'时间管理是入门,精力管理是进阶。'}
+];
+function addReading(){
+  const book = $('#readBook').value.trim();
+  const author = $('#readAuthor').value.trim();
+  const date = $('#readDate').value || today();
+  const total = parseInt($('#readTotal').value) || 0;
+  const cur = parseInt($('#readCur').value) || 0;
+  const note = $('#readNote').value.trim();
+  if(!book) return toast('请填书名哦～');
+  if(!data.readLogs.find(r => r.book === book)) addCoin(2, 'other', '新增一本书籍');
+  data.readLogs.unshift({book, author, date, total, cur, note, ts:Date.now()});
+  saveData();
+  $('#readBook').value=''; $('#readAuthor').value=''; $('#readDate').value=''; $('#readTotal').value=''; $('#readCur').value=''; $('#readNote').value='';
+  renderReading();
+  toast('📖 打卡成功!');
+}
+function buildMonthCal(date, hasFn){
+  const y = date.getFullYear(), m = date.getMonth();
+  const first = new Date(y, m, 1);
+  const last = new Date(y, m+1, 0);
+  const startDay = first.getDay();
+  const days = last.getDate();
+  const t = today();
+  let html = '';
+  for(let i=0;i<startDay;i++) html += '<div class="cal-cell"></div>';
+  for(let d=1; d<=days; d++){
+    const ds = `${y}-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+    const has = hasFn(ds);
+    const todayCls = ds===t?'today':'';
+    const sunCls = (new Date(ds).getDay()===0)?'sun':'';
+    const satCls = (new Date(ds).getDay()===6)?'sat':'';
+    html += `<div class="cal-cell ${has?'has':''} ${todayCls} ${sunCls} ${satCls}">${d}</div>`;
+  }
+  return html;
+}
+function renderReading(){
+  const logs = data.readLogs;
+  const map = {};
+  logs.forEach(l => {
+    if(!map[l.book]) map[l.book] = {author:l.author, total:l.total, cur:l.cur, count:0, last:l.date, dates:new Set(), first:l.date};
+    map[l.book].count++;
+    map[l.book].dates.add(l.date);
+    if(l.date > map[l.book].last) map[l.book].last = l.date;
+    if(l.date < map[l.book].first) map[l.book].first = l.date;
+    if(l.cur > map[l.book].cur) { map[l.book].cur = l.cur; map[l.book].total = l.total || map[l.book].total; }
+  });
+  const rows = Object.entries(map).map(([book,info])=>{
+    const days = info.dates.size;
+    const today2 = new Date();
+    const first = new Date(info.first);
+    const dayDiff = Math.floor((today2 - first)/86400000) + 1;
+    return `<tr>
+      <td><b>${escapeHtml(book)}</b></td>
+      <td>${escapeHtml(info.author||'-')}</td>
+      <td>${info.last}</td>
+      <td>${info.total||'-'}</td>
+      <td>${info.cur||'-'}</td>
+      <td>${days} / ${dayDiff}</td>
+    </tr>`;
+  }).join('');
+  $('#readTable').innerHTML = rows || '<tr><td colspan="6" class="muted tc">还没有打卡记录</td></tr>';
+  $('#rsTotal').textContent = logs.length;
+  $('#rsBooks').textContent = Object.keys(map).length;
+  $('#rsPages').textContent = logs.reduce((s,l)=>s+(l.cur||0), 0);
+  $('#rsDays').textContent = data.streak || 0;
+  $('#readStatsText').textContent = `累计 ${logs.length} 条记录`;
+  $('#readCal').innerHTML = buildMonthCal(new Date(), d => logs.some(l => l.date === d));
+  $('#bookGrid').innerHTML = BOOK_LIB.map(b => bookCardHtml(b)).join('');
+  $('#lifeBookGrid').innerHTML = LIFE_BOOK_LIB.map(b => bookCardHtml(b)).join('');
+}
+function bookCardHtml(b){
+  return `<div class="book-card">
+    <div class="book-cover">${b.cover}</div>
+    <div class="book-name">${b.name}</div>
+    <div class="book-author">${b.author}</div>
+    <div class="book-intro">${b.intro}</div>
+    <div class="book-reason">💡 ${b.reason}</div>
+  </div>`;
+}
+function openReadModal(){
+  showModal('📖 快速打卡', `
+    <div class="muted tiny mb-1">书名</div>
+    <input class="input mb-2" id="m_book" placeholder="比如:小王子">
+    <div class="muted tiny mb-1">作者</div>
+    <input class="input mb-2" id="m_author" placeholder="圣埃克苏佩里">
+    <button class="btn btn-primary btn-block" onclick="quickRead()">开始打卡</button>
+  `);
+}
+function quickRead(){
+  const b = $('#m_book').value.trim();
+  const a = $('#m_author').value.trim();
+  if(!b) return toast('请输入书名');
+  $('#readBook').value = b; $('#readAuthor').value = a;
+  $('#readDate').value = today();
+  closeModal();
+  toast('已填好,继续填写页数和读后感吧～');
+}
+
+/* ===== 日记 ===== */
+let photoBuffer = [];
+function addPhoto(ev){
+  const files = Array.from(ev.target.files || []);
+  files.forEach(f => {
+    const reader = new FileReader();
+    reader.onload = e => { photoBuffer.push(e.target.result); renderPhotoBuffer(); };
+    reader.readAsDataURL(f);
+  });
+  ev.target.value = '';
+}
+function renderPhotoBuffer(){
+  const grid = $('#photoGrid');
+  const add = grid.querySelector('.photo-add');
+  Array.from(grid.querySelectorAll('.photo-item:not(.photo-add)')).forEach(n=>n.remove());
+  photoBuffer.forEach((src,i) => {
+    const div = document.createElement('div');
+    div.className = 'photo-item';
+    div.innerHTML = `<img src="${src}"><div style="position:absolute;top:4px;right:4px;width:20px;height:20px;background:rgba(0,0,0,.5);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px" onclick="event.stopPropagation();photoBuffer.splice(${i},1);renderPhotoBuffer()">×</div>`;
+    grid.insertBefore(div, add);
+  });
+}
+function saveDiary(){
+  const date = $('#diaryDate').value || today();
+  const mood = $('#diaryMood').value.trim();
+  const text = $('#diaryText').value.trim();
+  if(!text && !photoBuffer.length) return toast('写点内容或者上传一张照片吧～');
+  data.diaries.unshift({date, mood, text, photos:[...photoBuffer], ts:Date.now()});
+  saveData();
+  photoBuffer = [];
+  $('#diaryText').value = ''; $('#diaryMood').value = '';
+  renderPhotoBuffer();
+  renderDiary();
+  addCoin(1, 'other', '写日记');
+  toast('💾 日记已保存 +1 金币');
+}
+function renderDiary(){
+  $('#diaryList').innerHTML = data.diaries.length ? data.diaries.map(d => `
+    <div class="diary-entry">
+      <div class="diary-date">📅 ${d.date} ${d.mood?'· '+d.mood:''}</div>
+      ${d.photos && d.photos.length ? `<div class="photo-grid mb-1">${d.photos.map(p=>`<div class="photo-item"><img src="${p}"></div>`).join('')}</div>` : ''}
+      <div class="diary-text">${escapeHtml(d.text) || '<i class="muted">(仅图片)</i>'}</div>
+    </div>
+  `).join('') : '<div class="empty-state"><div class="ico">✏️</div><p>还没有日记,写下第一篇吧～</p></div>';
+}
+
+/* ===== 英语 ===== */
+const WORDS = {
+  primary:[
+    {en:'apple',ph:'/ˈæpl/',cn:'苹果'},{en:'book',ph:'/bʊk/',cn:'书'},{en:'cat',ph:'/kæt/',cn:'猫'},{en:'dog',ph:'/dɒɡ/',cn:'狗'},
+    {en:'egg',ph:'/eɡ/',cn:'鸡蛋'},{en:'fish',ph:'/fɪʃ/',cn:'鱼'},{en:'good',ph:'/ɡʊd/',cn:'好的'},{en:'happy',ph:'/ˈhæpi/',cn:'开心'},
+    {en:'ice',ph:'/aɪs/',cn:'冰'},{en:'jump',ph:'/dʒʌmp/',cn:'跳'},{en:'kite',ph:'/kaɪt/',cn:'风筝'},{en:'lion',ph:'/ˈlaɪən/',cn:'狮子'},
+    {en:'milk',ph:'/mɪlk/',cn:'牛奶'},{en:'nose',ph:'/nəʊz/',cn:'鼻子'},{en:'orange',ph:'/ˈɒrɪndʒ/',cn:'橙子'},{en:'pen',ph:'/pen/',cn:'钢笔'},
+    {en:'queen',ph:'/kwiːn/',cn:'女王'},{en:'red',ph:'/red/',cn:'红色'},{en:'sun',ph:'/sʌn/',cn:'太阳'},{en:'tree',ph:'/triː/',cn:'树'},
+    {en:'umbrella',ph:'/ʌmˈbrelə/',cn:'雨伞'},{en:'van',ph:'/væn/',cn:'货车'},{en:'water',ph:'/ˈwɔːtə/',cn:'水'},{en:'box',ph:'/bɒks/',cn:'盒子'},
+    {en:'yellow',ph:'/ˈjeləʊ/',cn:'黄色'},{en:'zoo',ph:'/zuː/',cn:'动物园'},{en:'ball',ph:'/bɔːl/',cn:'球'},{en:'chair',ph:'/tʃeə/',cn:'椅子'},
+    {en:'desk',ph:'/desk/',cn:'书桌'},{en:'eye',ph:'/aɪ/',cn:'眼睛'},{en:'face',ph:'/feɪs/',cn:'脸'},{en:'green',ph:'/ɡriːn/',cn:'绿色'},
+    {en:'house',ph:'/haʊs/',cn:'房子'},{en:'ice-cream',ph:'/aɪs kriːm/',cn:'冰淇淋'},{en:'juice',ph:'/dʒuːs/',cn:'果汁'},{en:'key',ph:'/kiː/',cn:'钥匙'},
+    {en:'lamp',ph:'/læmp/',cn:'灯'},{en:'monkey',ph:'/ˈmʌŋki/',cn:'猴子'},{en:'name',ph:'/neɪm/',cn:'名字'},{en:'pig',ph:'/pɪɡ/',cn:'猪'},
+    {en:'quiet',ph:'/ˈkwaɪət/',cn:'安静的'},{en:'rabbit',ph:'/ˈræbɪt/',cn:'兔子'},{en:'star',ph:'/stɑː/',cn:'星星'},{en:'tiger',ph:'/ˈtaɪɡə/',cn:'老虎'}
+  ],
+  junior:[
+    {en:'achieve',ph:'/əˈtʃiːv/',cn:'达到,完成'},{en:'benefit',ph:'/ˈbenɪfɪt/',cn:'益处'},{en:'challenge',ph:'/ˈtʃælɪndʒ/',cn:'挑战'},{en:'discover',ph:'/dɪsˈkʌvə/',cn:'发现'},
+    {en:'effort',ph:'/ˈefət/',cn:'努力'},{en:'famous',ph:'/ˈfeɪməs/',cn:'著名的'},{en:'gentle',ph:'/ˈdʒentl/',cn:'温柔的'},{en:'honest',ph:'/ˈɒnɪst/',cn:'诚实的'},
+    {en:'imagine',ph:'/ɪˈmædʒɪn/',cn:'想象'},{en:'journey',ph:'/ˈdʒɜːni/',cn:'旅程'},{en:'knowledge',ph:'/ˈnɒlɪdʒ/',cn:'知识'},{en:'language',ph:'/ˈlæŋɡwɪdʒ/',cn:'语言'},
+    {en:'memory',ph:'/ˈmeməri/',cn:'记忆'},{en:'natural',ph:'/ˈnætʃərəl/',cn:'自然的'},{en:'opportunity',ph:'/ˌɒpəˈtjuːnəti/',cn:'机会'},{en:'patient',ph:'/ˈpeɪʃənt/',cn:'耐心的'},
+    {en:'quality',ph:'/ˈkwɒləti/',cn:'品质'},{en:'realize',ph:'/ˈrɪəlaɪz/',cn:'意识到'},{en:'success',ph:'/səkˈses/',cn:'成功'},{en:'together',ph:'/təˈɡeðə/',cn:'一起'},
+    {en:'understand',ph:'/ˌʌndəˈstænd/',cn:'理解'},{en:'value',ph:'/ˈvæljuː/',cn:'价值'},{en:'wonderful',ph:'/ˈwʌndəfl/',cn:'极好的'},{en:'x-ray',ph:'/ˈeks reɪ/',cn:'X 光'},
+    {en:'yesterday',ph:'/ˈjestədeɪ/',cn:'昨天'},{en:'zero',ph:'/ˈzɪərəʊ/',cn:'零'},{en:'activity',ph:'/ækˈtɪvəti/',cn:'活动'},{en:'balance',ph:'/ˈbæləns/',cn:'平衡'},
+    {en:'comfortable',ph:'/ˈkʌmftəbl/',cn:'舒服的'},{en:'decide',ph:'/dɪˈsaɪd/',cn:'决定'},{en:'education',ph:'/ˌedjuˈkeɪʃn/',cn:'教育'},{en:'foreign',ph:'/ˈfɒrən/',cn:'外国的'},
+    {en:'global',ph:'/ˈɡləʊbl/',cn:'全球的'},{en:'health',ph:'/helθ/',cn:'健康'},{en:'industry',ph:'/ˈɪndəstri/',cn:'工业'},{en:'judge',ph:'/dʒʌdʒ/',cn:'判断'},
+    {en:'kindness',ph:'/ˈkaɪndnəs/',cn:'善良'},{en:'laugh',ph:'/lɑːf/',cn:'笑'},{en:'modern',ph:'/ˈmɒdn/',cn:'现代的'},{en:'normal',ph:'/ˈnɔːml/',cn:'正常的'}
+  ],
+  senior:[
+    {en:'abandon',ph:'/əˈbændən/',cn:'放弃'},{en:'beneath',ph:'/bɪˈniːθ/',cn:'在...之下'},{en:'concentrate',ph:'/ˈkɒnsntreɪt/',cn:'集中'},{en:'demonstrate',ph:'/ˈdemənstreɪt/',cn:'证明'},
+    {en:'elaborate',ph:'/ɪˈlæbərət/',cn:'详细说明'},{en:'fascinating',ph:'/ˈfæsɪneɪtɪŋ/',cn:'迷人的'},{en:'genuine',ph:'/ˈdʒenjuɪn/',cn:'真正的'},{en:'humble',ph:'/ˈhʌmbl/',cn:'谦虚的'},
+    {en:'inevitable',ph:'/ɪnˈevɪtəbl/',cn:'不可避免的'},{en:'justify',ph:'/ˈdʒʌstɪfaɪ/',cn:'证明...合理'},{en:'keen',ph:'/kiːn/',cn:'热衷的'},{en:'loyal',ph:'/ˈlɔɪəl/',cn:'忠诚的'},
+    {en:'magnificent',ph:'/mæɡˈnɪfɪsnt/',cn:'壮丽的'},{en:'negotiate',ph:'/nɪˈɡəʊʃieɪt/',cn:'谈判'},{en:'obstacle',ph:'/ˈɒbstəkl/',cn:'障碍'},{en:'persist',ph:'/pəˈsɪst/',cn:'坚持'},
+    {en:'quota',ph:'/ˈkwəʊtə/',cn:'配额'},{en:'remarkable',ph:'/rɪˈmɑːkəbl/',cn:'非凡的'},{en:'sincere',ph:'/sɪnˈsɪə/',cn:'真诚的'},{en:'tolerant',ph:'/ˈtɒlərənt/',cn:'宽容的'},
+    {en:'ultimate',ph:'/ˈʌltɪmət/',cn:'最终的'},{en:'vacant',ph:'/ˈveɪkənt/',cn:'空的'},{en:'wander',ph:'/ˈwɒndə/',cn:'漫游'},{en:'yield',ph:'/jiːld/',cn:'屈服'},
+    {en:'zealous',ph:'/ˈzeləs/',cn:'热心的'},{en:'accompany',ph:'/əˈkʌmpəni/',cn:'陪伴'},{en:'boundary',ph:'/ˈbaʊndri/',cn:'边界'},{en:'comply',ph:'/kəmˈplaɪ/',cn:'遵从'},
+    {en:'distinguish',ph:'/dɪˈstɪŋɡwɪʃ/',cn:'区分'},{en:'essential',ph:'/ɪˈsenʃl/',cn:'必要的'},{en:'frustrate',ph:'/frʌˈstreɪt/',cn:'使沮丧'},{en:'gracious',ph:'/ˈɡreɪʃəs/',cn:'亲切的'},
+    {en:'hesitate',ph:'/ˈhezɪteɪt/',cn:'犹豫'},{en:'immense',ph:'/ɪˈmens/',cn:'巨大的'},{en:'jolly',ph:'/ˈdʒɒli/',cn:'愉快的'},{en:'knit',ph:'/nɪt/',cn:'编织'},
+    {en:'linger',ph:'/ˈlɪŋɡə/',cn:'逗留'},{en:'mourn',ph:'/mɔːn/',cn:'哀悼'},{en:'noble',ph:'/ˈnəʊbl/',cn:'高贵的'},{en:'overwhelm',ph:'/ˌəʊvəˈwelm/',cn:'压倒'}
+  ],
+  postgrad:[
+    {en:'arbitrary',ph:'/ˈɑːbɪtrəri/',cn:'任意的,武断的'},{en:'blunt',ph:'/blʌnt/',cn:'迟钝的'},{en:'coherent',ph:'/kəʊˈhɪərənt/',cn:'连贯的'},{en:'depict',ph:'/dɪˈpɪkt/',cn:'描绘'},
+    {en:'eloquent',ph:'/ˈeləkwənt/',cn:'雄辩的'},{en:'feasible',ph:'/ˈfiːzəbl/',cn:'可行的'},{en:'grievance',ph:'/ˈɡriːvəns/',cn:'不满'},{en:'hypocrisy',ph:'/hɪˈpɒkrəsi/',cn:'虚伪'},
+    {en:'inherent',ph:'/ɪnˈhɪərənt/',cn:'固有的'},{en:'jeopardize',ph:'/ˈdʒepədaɪz/',cn:'危及'},{en:'keystone',ph:'/ˈkiːstəʊn/',cn:'要旨'},{en:'lucrative',ph:'/ˈluːkrətɪv/',cn:'有利可图的'},
+    {en:'mundane',ph:'/mʌnˈdeɪn/',cn:'平凡的'},{en:'nuance',ph:'/ˈnjuːɑːns/',cn:'细微差别'},{en:'obsolete',ph:'/ˈɒbsəliːt/',cn:'过时的'},{en:'profound',ph:'/prəˈfaʊnd/',cn:'深刻的'},
+    {en:'quaint',ph:'/kweɪnt/',cn:'古色古香的'},{en:'rigorous',ph:'/ˈrɪɡərəs/',cn:'严格的'},{en:'skeptical',ph:'/ˈskeptɪkl/',cn:'怀疑的'},{en:'tedious',ph:'/ˈtiːdiəs/',cn:'乏味的'},
+    {en:'undermine',ph:'/ˌʌndəˈmaɪn/',cn:'削弱'},{en:'vague',ph:'/veɪɡ/',cn:'模糊的'},{en:'warrant',ph:'/ˈwɒrənt/',cn:'保证'},{en:'zeal',ph:'/ziːl/',cn:'热情'},
+    {en:'advocate',ph:'/ˈædvəkeɪt/',cn:'提倡'},{en:'benevolent',ph:'/bəˈnevələnt/',cn:'仁慈的'},{en:'culminate',ph:'/ˈkʌlmɪneɪt/',cn:'达到顶点'},{en:'diminish',ph:'/dɪˈmɪnɪʃ/',cn:'减少'},
+    {en:'exemplify',ph:'/ɪɡˈzemplɪfaɪ/',cn:'例证'},{en:'fluctuate',ph:'/ˈflʌktʃueɪt/',cn:'波动'},{en:'glorify',ph:'/ˈɡlɔːrɪfaɪ/',cn:'美化'},{en:'heterogeneous',ph:'/ˌhetərəˈdʒiːniəs/',cn:'异质的'},
+    {en:'imperative',ph:'/ɪmˈperətɪv/',cn:'必要的'},{en:'judicious',ph:'/dʒuːˈdɪʃəs/',cn:'明智的'},{en:'kindle',ph:'/ˈkɪndl/',cn:'点燃'},{en:'lethargy',ph:'/ˈleθədʒi/',cn:'无精打采'},
+    {en:'mitigate',ph:'/ˈmɪtɪɡeɪt/',cn:'缓解'},{en:'nostalgia',ph:'/nɒˈstældʒə/',cn:'怀旧'},{en:'oblivious',ph:'/əˈblɪviəs/',cn:'没注意到的'},{en:'pragmatic',ph:'/præɡˈmætɪk/',cn:'务实的'}
+  ]
+};
+const STAGE_NAMES = {primary:'🌱 小学',junior:'🌿 初中',senior:'🌳 高中',postgrad:'🎓 考研'};
+const STAGE_ORDER = ['primary','junior','senior','postgrad'];
+const SENTENCES = [
+  {en:'The fact that he succeeded in spite of all the difficulties he had encountered surprised everyone.', cn:'尽管遇到了所有的困难,他还是成功了,这一事实让所有人都感到惊讶。', parse:'<b>The fact</b> 为主语;<b>that he succeeded...</b> 为同位语从句,解释 fact;<b>in spite of</b> 介词短语作让步状语;<b>(that) he had encountered</b> 为定语从句,修饰 difficulties;<b>surprised everyone</b> 为谓语。'},
+  {en:'It is universally acknowledged that trees are indispensable to the existence of human beings.', cn:'众所周知,树木对人类的生存不可或缺。', parse:'<b>It</b> 为形式主语;<b>universally acknowledged</b> 为过去分词作后置定语,真正的主语是 <b>that</b> 引导的主语从句。'},
+  {en:'Only by constantly challenging ourselves can we make progress in our career.', cn:'只有不断挑战自己,我们才能在事业上取得进步。', parse:'<b>Only by...</b> 置于句首,主句部分倒装,把 <b>can</b> 提前到主语前面。'},
+  {en:'Not until he took off his dark glasses did I realize he was a famous film star.', cn:'直到他摘下墨镜我才意识到他是一位著名的影星。', parse:'<b>Not until...</b> 位于句首时,主句部分倒装,把 <b>did</b> 提前。'},
+  {en:'The more carefully you read, the more you will understand what the author intends to convey.', cn:'你读得越仔细,就越能理解作者想要表达的内容。', parse:'<b>The more..., the more...</b> 比较级 + the more 结构,表示"越...越..."。'},
+  {en:'There is no denying that reading extensively can broaden our horizons and enrich our minds.', cn:'不可否认,广泛阅读可以拓宽我们的视野,丰富我们的思想。', parse:'<b>There is no denying that...</b> 意为"不可否认...",that 引导同位语从句。'},
+  {en:'What impressed me most was that the little girl, though only five, could play the piano so well.', cn:'给我印象最深的是,虽然只有五岁,那个小女孩钢琴弹得那么好。', parse:'<b>What</b> 引导主语从句;<b>that</b> 引导表语从句;<b>though only five</b> 为省略的让步状语。'},
+  {en:'It is high time that we took effective measures to protect the endangered species from extinction.', cn:'现在是我们采取有效措施保护濒危物种免于灭绝的时候了。', parse:'<b>It is (high) time that...</b> 句型,从句谓语用过去式 (<b>took</b>) 或 should+动词原形,表示虚拟。'}
+];
+function renderEnglish(){
+  renderStageBar();
+  renderEnglishMode('learn');
+  $$('.mode-tab').forEach(t => {
+    t.onclick = () => {
+      $$('.mode-tab').forEach(x=>x.classList.remove('active'));
+      t.classList.add('active');
+      renderEnglishMode(t.dataset.mode);
+    };
+  });
+}
+function renderStageBar(){
+  const cur = data.englishStage;
+  const idx = STAGE_ORDER.indexOf(cur);
+  $('#stageBar').innerHTML = STAGE_ORDER.map((s,i) => {
+    let cls = '';
+    if(i < idx) cls = 'done';
+    else if(i === idx) cls = 'active';
+    return `<div class="stage-pill ${cls}">${STAGE_NAMES[s]}</div>`;
+  }).join('');
+  const stageWords = WORDS[cur];
+  const total20 = Math.ceil(stageWords.length / 20);
+  const curRound = Math.floor(data.englishIdx / 20) + 1;
+  $('#stageProgress').textContent = `当前阶段共 ${total20} 组 · 正在第 ${curRound} 组 · 已掌握 ${data.englishIdx % 20}/20`;
+}
+function renderEnglishMode(mode){
+  if(mode==='learn'){
+    const stage = data.englishStage;
+    const list = WORDS[stage];
+    const start = Math.floor(data.englishIdx / 20) * 20;
+    const today20 = list.slice(start, start+20);
+    const area = $('#englishArea');
+    if(!today20.length){
+      area.innerHTML = `<div class="celebrate"><div class="celebrate-emoji">🎉</div><div class="celebrate-text">本阶段全部完成!</div><div class="celebrate-sub">下一阶段正在解锁…</div></div>`;
+      if(STAGE_ORDER.indexOf(stage) < STAGE_ORDER.length-1){
+        data.englishStage = STAGE_ORDER[STAGE_ORDER.indexOf(stage)+1];
+        data.englishIdx = 0;
+        saveData();
+        setTimeout(renderEnglish, 1500);
+      }
+      return;
+    }
+    area.innerHTML = `
+      <div class="muted tiny mb-1">📚 今日 20 词 · ${STAGE_NAMES[stage]}阶段</div>
+      ${today20.map(w => `
+        <div class="word-card">
+          <div class="word-en">${w.en} <span style="float:right;font-size:11px;color:var(--text-light);cursor:pointer" onclick="speakWord('${w.en}')">🔊 听发音</span></div>
+          <div class="word-phonetic">${w.ph}</div>
+          <div class="word-cn">${w.cn}</div>
+        </div>
+      `).join('')}
+      <button class="btn btn-primary btn-block mt-2" onclick="finishEnglishToday()">✅ 完成今日 20 词打卡</button>
+    `;
+  } else if(mode==='dictation'){
+    const stage = data.englishStage;
+    const list = WORDS[stage];
+    const start = Math.floor(data.englishIdx / 20) * 20;
+    const today20 = list.slice(start, start+20);
+    const target = today20[Math.floor(Math.random()*today20.length)] || today20[0];
+    if(!target){
+      $('#englishArea').innerHTML = '<div class="empty-state"><div class="ico">📭</div><p>暂无单词</p></div>';
+      return;
+    }
+    const slots = target.en.split('').map((c,i)=>`<input class="dict-input" data-idx="${i}" maxlength="1" oninput="autoNext(this)">`).join('');
+    $('#englishArea').innerHTML = `
+      <div class="muted tiny mb-1">🎧 听单词默写 · 今天是当天 20 词里的随机单词</div>
+      <div class="word-card">
+        <div style="font-size:18px;font-weight:700;margin-bottom:8px">点击下方按钮听单词并默写</div>
+        <div class="flex between mb-2">
+          <button class="btn btn-soft btn-sm" onclick="speakWord('${target.en}')">▶ 播放听力</button>
+          <span class="muted tiny">提示:${target.cn}</span>
+        </div>
+        <div class="dictation-input" id="dictSlots">${slots}</div>
+        <div class="flex between mt-1">
+          <button class="btn btn-soft btn-sm" onclick="checkDictation('${target.en}')">✅ 检查</button>
+          <button class="btn btn-soft btn-sm" onclick="renderEnglishMode('dictation')">🔄 换一个</button>
+        </div>
+        <div id="dictResult" class="mt-2"></div>
+      </div>
+    `;
+  } else {
+    const s = SENTENCES[todaySeed() % SENTENCES.length];
+    $('#englishArea').innerHTML = `
+      <div class="muted tiny mb-1">📚 今日 1 句长难句解析</div>
+      <div class="sentence-card">
+        <div class="flex between">
+          <b>原句</b>
+          <button class="btn btn-soft btn-sm" onclick="speakWord('${encodeURIComponent(s.en)}')">▶ 朗读</button>
+        </div>
+        <div class="sentence-en">${s.en}</div>
+        <b>译文</b>
+        <div class="sentence-cn">${s.cn}</div>
+        <b>结构解析</b>
+        <div class="sentence-parse">${s.parse}</div>
+      </div>
+    `;
+  }
+}
+function speakWord(w){
+  if(!('speechSynthesis' in window)) return toast('当前浏览器不支持语音播报');
+  try{
+    const txt = decodeURIComponent(w);
+    const u = new SpeechSynthesisUtterance(txt);
+    u.lang = /^[a-zA-Z\s'-]+$/.test(txt) ? 'en-US' : 'zh-CN';
+    u.rate = 0.85;
+    window.speechSynthesis.cancel();
+    window.speechSynthesis.speak(u);
+  }catch(e){ toast('语音播报失败'); }
+}
+function autoNext(inp){ if(inp.value && inp.nextElementSibling) inp.nextElementSibling.focus(); }
+function checkDictation(target){
+  const inputs = $$('#dictSlots .dict-input');
+  let all = '';
+  inputs.forEach(i => all += i.value);
+  const correct = all.toLowerCase() === target.toLowerCase();
+  inputs.forEach((i,idx) => {
+    const c = target[idx] || '';
+    if(i.value.toLowerCase() === c.toLowerCase()) i.classList.add('correct');
+    else i.classList.add('wrong');
+  });
+  $('#dictResult').innerHTML = correct
+    ? `<div class="tag green">🎉 默写正确!正确答案:${target}</div>`
+    : `<div class="tag pink">😅 答案:${target},正确率 ${calcAcc(inputs, target)}%</div>`;
+}
+function calcAcc(inputs, target){
+  let c = 0;
+  inputs.forEach((i,idx) => { if((i.value.toLowerCase() === (target[idx]||'').toLowerCase()) && i.value) c++; });
+  return Math.round(c / target.length * 100);
+}
+function finishEnglishToday(){
+  const t = today();
+  if(!data.englishDone[t]) data.englishDone[t] = {};
+  if(data.englishDone[t][data.englishStage] >= data.englishIdx) return toast('今日已经完成打卡啦～');
+  data.englishDone[t][data.englishStage] = data.englishIdx;
+  data.englishIdx++;
+  saveData();
+  addCoin(3, 'eng', '英语学习打卡');
+  if(navigator.vibrate) navigator.vibrate(100);
+  showModal('🎉 打卡完毕!', `
+    <div class="celebrate" style="padding:10px">
+      <div class="celebrate-emoji">🍡</div>
+      <div class="celebrate-text">今日 20 词全部完成!</div>
+      <div class="celebrate-sub">奖励 3 枚金币 ✨ 明天继续加油哦~</div>
+    </div>
+  `);
+}
+
+/* ===== 行政写作 ===== */
+const RM_ARTICLES = [
+  {title:'在奋斗中收获幸福,在奉献中实现价值', body:`<p>幸福都是奋斗出来的,奋斗本身就是一种幸福。每一代青年都有自己的际遇和机缘,都要在自己所处的时代条件下谋划人生、创造历史。</p><p>新时代是奋斗者的时代。把个人的理想追求融入党和国家事业之中,把小我融入大我,在劈波斩浪中开拓前进,在攻坚克难中创造业绩,才能在平凡的岗位上书写不平凡的故事。</p><p>奉献是一种崇高的精神境界,也是一种朴实的行为选择。从扎根基层的扶贫干部到坚守三尺讲台的人民教师,从守护万家灯火的公安干警到救死扶伤的医务工作者,无数奋斗者用实际行动诠释着奉献的真正含义。</p><p>人生的价值,不取决于岗位的冷热,而在于有没有担当;不取决于职位的高低,而在于有没有作为。把简单的事做好,就是不简单;把平凡的事做透,就是不平凡。</p>`, url:'http://www.qstheory.cn'},
+  {title:'以科技创新引领高质量发展', body:`<p>科技创新是高质量发展的强大驱动力。要把科技创新摆在国家发展全局的核心位置,加快实施创新驱动发展战略,实现高水平科技自立自强。</p><p>基础研究是整个科学体系的源头。要强化基础研究前瞻性、战略性、系统性布局,加大对原创性、前沿性、颠覆性研究的投入,勇闯创新"无人区"。</p><p>企业是创新的主体。要支持企业牵头组建创新联合体,推动产学研深度融合,加快科技成果向现实生产力转化。</p><p>人才是创新的根基。要把人才作为第一资源,在创新实践中识别人才、在创新活动中培育人才、在创新事业中凝聚人才。</p>`, url:'http://www.xinhuanet.com'},
+  {title:'让文化自信融入生活的每个角落', body:`<p>文化是一个国家、一个民族的灵魂。文化兴国运兴,文化强民族强。没有高度的文化自信,没有文化的繁荣兴盛,就没有中华民族伟大复兴。</p><p>中华优秀传统文化是中华民族的精神命脉,是涵养社会主义核心价值观的重要源泉。要推动中华优秀传统文化创造性转化和创新性发展,让收藏在博物馆里的文物、陈列在广阔大地上的遗产、书写在古籍里的文字都活起来。</p><p>人民群众是文化创造的主体。要把满足人民精神文化需求作为文化工作的出发点和落脚点,让人民共享文化发展成果。</p>`, url:'http://www.qstheory.cn'},
+  {title:'乡村振兴:让希望的田野更有希望', body:`<p>民族要复兴,乡村必振兴。全面建设社会主义现代化国家,最艰巨最繁重的任务仍然在农村。要坚持把解决好"三农"问题作为全党工作重中之重,举全党全社会之力推动乡村振兴。</p><p>产业兴旺,是解决农村一切问题的前提。要因地制宜发展特色产业,延长产业链、提升价值链、完善利益链,让农民更多分享产业增值收益。</p><p>生态宜居,是乡村振兴的内在要求。要践行"绿水青山就是金山银山"理念,让乡村成为生态宜居的美丽家园。</p>`, url:'https://news.cctv.com'}
+];
+const ADMIN_NEWS = [
+  {title:'国务院常务会议研究部署经济工作', src:'新华社', url:'http://www.xinhuanet.com'},
+  {title:'中央经济工作会议在北京举行', src:'人民日报', url:'http://www.qstheory.cn'},
+  {title:'国家发改委发布最新政策文件', src:'发改委', url:'https://www.ndrc.gov.cn'},
+  {title:'人社部:多举措促进高校毕业生就业', src:'人社部', url:'http://www.mohrss.gov.cn'},
+  {title:'教育部部署新学期工作重点', src:'教育部', url:'http://www.moe.gov.cn'},
+  {title:'生态环境部发布最新环境质量报告', src:'生态环境部', url:'https://www.mee.gov.cn'},
+  {title:'央行最新货币政策报告发布', src:'中国人民银行', url:'http://www.pbc.gov.cn'}
+];
+const TEMPLATES = [
+  {icon:'📝',name:'工作汇报',desc:'简洁版周报/工作总结'},
+  {icon:'📋',name:'会议纪要',desc:'结构化记录会议要点'},
+  {icon:'📃',name:'通知公告',desc:'标准格式通知模板'},
+  {icon:'✉️',name:'公函信件',desc:'单位间正式公函'},
+  {icon:'📑',name:'调研报告',desc:'实地调研报告框架'},
+  {icon:'🗒️',name:'请示批复',desc:'上下级请示模板'},
+  {icon:'📊',name:'工作计划',desc:'年度/月度计划'},
+  {icon:'📜',name:'工作总结',desc:'年终总结框架'},
+  {icon:'🎯',name:'活动方案',desc:'活动策划模板'},
+  {icon:'📰',name:'信息简报',desc:'政务信息简报'},
+  {icon:'💬',name:'讲话稿',desc:'领导讲话稿框架'},
+  {icon:'📂',name:'归档目录',desc:'档案归档规范'}
+];
+const GOLD_QUOTES = [
+  '凡是过往,皆为序章。——莎士比亚',
+  '路漫漫其修远兮,吾将上下而求索。——屈原',
+  '苟日新,日日新,又日新。——《礼记》',
+  '纸上得来终觉浅,绝知此事要躬行。——陆游',
+  '功崇惟志,业广惟勤。——《尚书》',
+  '博学之,审问之,慎思之,明辨之,笃行之。——《中庸》',
+  '千磨万击还坚劲,任尔东西南北风。——郑燮',
+  '长风破浪会有时,直挂云帆济沧海。——李白',
+  '不积跬步,无以至千里;不积小流,无以成江海。——荀子',
+  '学而不思则罔,思而不学则殆。——孔子',
+  '志不强者智不达,言不信者行不果。——墨子',
+  '盛年不重来,一日难再晨。及时当勉励,岁月不待人。——陶渊明'
+];
+const ADMIN_VIDEOS = [
+  {title:'如何写好领导讲话稿', meta:'学习强国 · 30 分钟', url:'https://www.xuexi.cn'},
+  {title:'公文写作常见错误解析', meta:'人民网 · 25 分钟', url:'http://www.people.com.cn'},
+  {title:'会议纪要的标准格式', meta:'中国干部学习网 · 20 分钟', url:'https://www.cctv.com'},
+  {title:'调研报告写作技巧', meta:'光明网 · 35 分钟', url:'https://www.gmw.cn'},
+  {title:'信息简报写作要点', meta:'新华网 · 18 分钟', url:'http://www.xinhuanet.com'}
+];
+function renderAdmin(){
+  const seed = todaySeed();
+  const art = RM_ARTICLES[seed % RM_ARTICLES.length];
+  $('#rmTitle').textContent = art.title;
+  $('#rmBody').innerHTML = art.body;
+  $('#rmLink').href = art.url;
+  $('#adminNews').innerHTML = ADMIN_NEWS.map(n => `
+    <a class="news-card" href="${n.url}" target="_blank" rel="noopener" style="text-decoration:none;color:inherit;display:block">
+      <div class="news-source">📰 ${n.src}</div>
+      <div class="news-title">${n.title}</div>
+      <div class="news-link">🔗 阅读原文</div>
+    </a>
+  `).join('');
+  $('#templateGrid').innerHTML = TEMPLATES.map(t => `
+    <div class="template-card" onclick='showTemplate("${t.name}")'>
+      <div class="template-icon">${t.icon}</div>
+      <div class="template-name">${t.name}</div>
+      <div class="template-desc">${t.desc}</div>
+    </div>
+  `).join('');
+  $('#goldList').innerHTML = GOLD_QUOTES.map(g => `<li>${g}</li>`).join('');
+  $('#adminVideos').innerHTML = ADMIN_VIDEOS.map(v => `
+    <a class="video-row" href="${v.url}" target="_blank" rel="noopener" style="text-decoration:none;color:inherit">
+      <div class="video-thumb">▶</div>
+      <div class="video-info">
+        <div class="video-title">${v.title}</div>
+        <div class="video-meta">${v.meta}</div>
+      </div>
+      <div class="news-link">🔗</div>
+    </a>
+  `).join('');
+  $('#adminNote').value = data.adminNotes || '';
+}
+function showTemplate(name){
+  const tpl = {
+    '工作汇报':'【标题】关于 XXX 工作情况的汇报\n\n【正文】\n一、工作开展情况\n1. 主要做法\n2. 取得成效\n\n二、存在问题\n\n三、下一步工作打算\n\n【落款】 XXX 部门\n【日期】 YYYY 年 MM 月 DD 日',
+    '会议纪要':'【会议纪要标题】\n\n时间:\n地点:\n主持人:\n出席人员:\n记录人:\n\n【会议内容】\n一、议题一\n   内容概要...\n二、议题二\n   内容概要...\n\n【决议事项】\n1. ...\n2. ...',
+    '通知公告':'【关于 XXX 的通知】\n\n各部门 / 各单位:\n\n为...(目的)...经研究决定...(事项)...现将有关事项通知如下:\n\n一、...(内容一)...\n二、...(内容二)...\n三、...(内容三)...\n\n特此通知。\n\n【落款】\n【日期】',
+    '公函信件':'【关于 XXX 的函】\n\nXXX(对方单位):\n\n(正文内容,说明事项背景、目的、意见等)\n\n(结尾敬语)\n\n【落款】\n【日期】',
+    '调研报告':'【关于 XXX 的调研报告】\n\n一、调研背景\n二、调研方法\n三、调研发现\n   (一) 主要情况\n   (二) 存在问题\n四、对策建议\n\n【落款】\n【日期】',
+    '请示批复':'【关于 XXX 的请示】\n\nXXX(上级单位):\n\n(请示缘由)\n(请示事项)\n(请求批准)\n\n特此请示,请批复。\n\n【落款】\n【日期】',
+    '工作计划':'【XXXX 年工作计划】\n\n一、指导思想\n二、主要目标\n三、重点任务\n   (一) 任务一\n   (二) 任务二\n四、保障措施\n\n【落款】\n【日期】',
+    '工作总结':'【XXXX 年工作总结】\n\n一、主要工作完成情况\n   (一) ...\n   (二) ...\n二、工作亮点\n三、存在问题\n四、明年工作思路\n\n【落款】\n【日期】',
+    '活动方案':'【关于开展 XXX 活动的方案】\n\n一、活动背景\n二、活动主题\n三、活动时间地点\n四、活动内容\n五、活动安排\n六、经费预算\n七、注意事项\n\n【落款】\n【日期】',
+    '信息简报':'【信息简报标题】\n\n【正文】\n(简明扼要反映工作动态、经验、问题等)\n\n【报送单位】\n【日期】',
+    '讲话稿':'【讲话标题】\n\n各位领导、各位同志:\n\n今天,我们在这里...(开场)...\n\n一、充分肯定...(成绩)...\n二、深刻认识...(形势)...\n三、扎实做好...(工作)...\n\n(结语)\n\n谢谢大家!',
+    '归档目录':'【归档目录】\n\n一、综合类\n   1.1 上级文件\n   1.2 本级文件\n二、业务类\n   2.1 ...\n三、财务类\n四、人事类\n\n【编制人】\n【日期】'
+  };
+  showModal(`📋 ${name} 模板`, `<pre style="white-space:pre-wrap;font-size:12px;line-height:1.8;background:var(--bg-soft);padding:14px;border-radius:10px;font-family:inherit">${tpl[name]||'暂无'}</pre><button class="btn btn-primary btn-block mt-2" onclick="copyText('${(tpl[name]||'').replace(/'/g,"\\'")}')">📋 复制全文</button>`);
+}
+function copyText(s){
+  if(navigator.clipboard) navigator.clipboard.writeText(s).then(()=>toast('已复制到剪贴板 ✨'));
+  else toast('请手动选择复制');
+}
+function saveAdminNote(){
+  data.adminNotes = $('#adminNote').value;
+  saveData();
+  toast('💾 笔记已保存');
+}
+
+/* ===== 好好生活 ===== */
+let curMood = null, curStress = null, curExType = null;
+let moodMonth = new Date().getMonth(), moodYear = new Date().getFullYear();
+let exMonth = new Date().getMonth(), exYear = new Date().getFullYear();
+
+function renderLife(){
+  // 状态按钮高亮
+  $$('#moodInput [data-mood]').forEach(b => b.onclick = () => { curMood = +b.dataset.mood; highlight('#moodInput', b); });
+  $$('#stressInput [data-stress]').forEach(b => b.onclick = () => { curStress = +b.dataset.stress; highlight('#stressInput', b); });
+  $$('#exType [data-ex]').forEach(b => b.onclick = () => { curExType = b.dataset.ex; highlight('#exType', b); });
+  drawWeightChart();
+  renderMoodCal();
+  renderWeightCal();;
+  renderExCal();
+  renderFoods();
+}
+function highlight(sel, btn){
+  $$(`${sel} .btn`).forEach(b => b.classList.remove('btn-primary'));
+  $$(`${sel} .btn`).forEach(b => b.classList.add('btn-soft'));
+  btn.classList.remove('btn-soft');
+  btn.classList.add('btn-primary');
+}
+function saveLifeState(){
+  const t = today();
+  const morn = parseFloat($('#wMorn').value) || null;
+  const eve = parseFloat($('#wEve').value) || null;
+  if(!data.weight[t] && (morn || eve)){
+    data.weight[t] = {morn, eve};
+  } else if(data.weight[t]) {
+    if(morn) data.weight[t].morn = morn;
+    if(eve) data.weight[t].eve = eve;
+  }
+  if(curMood) data.moods[t] = curMood;
+  if(curStress) data.stress[t] = curStress;
+  saveData();
+  drawWeightChart();
+  renderMoodCal();
+  renderWeightCal();;
+  toast('🌿 今日状态已保存');
+  addCoin(1, 'other', '生活状态打卡');
+}
+
+// ============== 体重日历 ==============
+let weightYear = new Date().getFullYear();
+let weightMonth = new Date().getMonth();
+function changeWeightMonth(delta){
+  weightMonth += delta;
+  if(weightMonth < 0){ weightMonth = 11; weightYear--; }
+  if(weightMonth > 11){ weightMonth = 0; weightYear++; }
+  renderWeightCal();
+}
+function renderWeightCal(){
+  if(!$('#weightMonthLabel')) return;
+  $('#weightMonthLabel').textContent = `${weightYear}年${weightMonth+1}月`;
+  // 计算当月平均体重,用于相对色阶
+  const allWt = [];
+  Object.values(data.weight || {}).forEach(w => {
+    if(w.morn) allWt.push(+w.morn);
+    if(w.eve) allWt.push(+w.eve);
+  });
+  const avg = allWt.length ? (allWt.reduce((a,b)=>a+b,0)/allWt.length) : 50;
+  const first = new Date(weightYear, weightMonth, 1);
+  const last = new Date(weightYear, weightMonth+1, 0);
+  const startDay = first.getDay();
+  const days = last.getDate();
+  const cells = [];
+  for(let i=0;i<startDay;i++) cells.push('<div class="cal-cell empty"></div>');
+  for(let d=1; d<=days; d++){
+    const ds = `${weightYear}-${String(weightMonth+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+    const w = (data.weight||{})[ds];
+    let bg = '#FAFAFA', color = '#aaa', tag = '';
+    let wtxt = '';
+    if(w){
+      const vals = [];
+      if(w.morn) vals.push(+w.morn);
+      if(w.eve) vals.push(+w.eve);
+      if(vals.length){
+        const av = vals.reduce((a,b)=>a+b,0)/vals.length;
+        wtxt = av.toFixed(1);
+        const diff = av - avg;
+        if(diff < -0.8){ bg = '#B5DEFF'; color = '#2C5F8D'; }
+        else if(diff < 0){ bg = '#D6F0FF'; color = '#4A8BC2'; }
+        else if(diff < 0.8){ bg = '#FFE5EC'; color = '#C25577'; }
+        else { bg = '#FFB5C5'; color = '#fff'; }
+        tag = `<div class="cell-wt">${wtxt}</div>`;
+      }
+    }
+    cells.push(`<div class="cal-cell weight-cell" style="background:${bg};color:${color}" onclick='openWeightDay("${ds}")'>${d}${tag}</div>`);
+  }
+  $('#weightCal').innerHTML = cells.join('');
+}
+function openWeightDay(ds){
+  const w = (data.weight||{})[ds] || {};
+  showModal(`⚖️ ${ds} 体重`, `
+    <div style="padding:6px 0">
+      <div class="grid-2">
+        <div>
+          <div class="muted tiny mb-1">🌅 早 (kg)</div>
+          <div class="input" style="background:#fff"><input id="mwt_m" type="number" step="0.1" value="${w.morn||''}" style="width:100%"></div>
+        </div>
+        <div>
+          <div class="muted tiny mb-1">🌙 晚 (kg)</div>
+          <div class="input" style="background:#fff"><input id="mwt_e" type="number" step="0.1" value="${w.eve||''}" style="width:100%"></div>
+        </div>
+      </div>
+      <div class="flex between mt-2">
+        <button class="btn btn-soft" onclick="closeModal()">取消</button>
+        <button class="btn btn-primary" onclick="saveWeightDay('${ds}')">💾 保存</button>
+      </div>
+    </div>
+  `);
+}
+function saveWeightDay(ds){
+  if(!data.weight) data.weight = {};
+  const m = parseFloat($('#mwt_m').value);
+  const e = parseFloat($('#mwt_e').value);
+  data.weight[ds] = { morn: m||null, eve: e||null };
+  saveData();
+  closeModal();
+  drawWeightChart();
+  renderWeightCal();
+  toast('⚖️ 体重已保存');
+}
+
+function drawWeightChart(){
+  const canvas = $('#weightChart');
+  if(!canvas) return;
+  const ctx = canvas.getContext('2d');
+  const W = canvas.width = canvas.clientWidth;
+  const H = canvas.height = canvas.clientHeight;
+  ctx.clearRect(0, 0, W, H);
+  const dataList = [];
+  for(let i=29;i>=0;i--){
+    const d = new Date(); d.setDate(d.getDate() - i);
+    const ds = dateOf(d);
+    const w = data.weight[ds];
+    if(w){
+      const avg = ((w.morn||0) + (w.eve||0)) / ((w.morn?1:0)+(w.eve?1:0));
+      if(avg) dataList.push({date:ds, val:avg, morn:w.morn, eve:w.eve});
+    }
+  }
+  if(dataList.length < 1){
+    ctx.fillStyle = '#8B7B6B';
+    ctx.font = '13px sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('记录体重后会显示趋势哦～', W/2, H/2);
+    return;
+  }
+  // 坐标范围
+  const vals = dataList.map(d => d.val);
+  const minV = Math.min(...vals) - 0.5;
+  const maxV = Math.max(...vals) + 0.5;
+  const rangeV = maxV - minV || 1;
+  const padL = 36, padR = 12, padT = 16, padB = 28;
+  const cw = W - padL - padR, ch = H - padT - padB;
+  // 网格
+  ctx.strokeStyle = '#F5E6D3'; ctx.lineWidth = 1;
+  for(let i=0;i<=4;i++){
+    const y = padT + (ch/4) * i;
+    ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(W - padR, y); ctx.stroke();
+    ctx.fillStyle = '#8B7B6B'; ctx.font = '10px sans-serif'; ctx.textAlign = 'right';
+    const v = (maxV - (rangeV/4)*i).toFixed(1);
+    ctx.fillText(v, padL - 4, y + 3);
+  }
+  // x轴
+  const step = Math.max(1, Math.floor(dataList.length / 6));
+  ctx.fillStyle = '#8B7B6B'; ctx.font = '10px sans-serif'; ctx.textAlign = 'center';
+  dataList.forEach((d, i) => {
+    if(i % step === 0 || i === dataList.length-1){
+      const x = padL + (cw / (dataList.length-1 || 1)) * i;
+      const day = +d.date.slice(8,10);
+      ctx.fillText(day + '日', x, H - padB + 14);
+    }
+  });
+  // 折线
+  ctx.strokeStyle = '#FF8FA3'; ctx.lineWidth = 2.5;
+  ctx.beginPath();
+  dataList.forEach((d, i) => {
+    const x = padL + (cw / (dataList.length-1 || 1)) * i;
+    const y = padT + (1 - (d.val - minV) / rangeV) * ch;
+    if(i===0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+  });
+  ctx.stroke();
+  // 数据点
+  dataList.forEach((d, i) => {
+    const x = padL + (cw / (dataList.length-1 || 1)) * i;
+    const y = padT + (1 - (d.val - minV) / rangeV) * ch;
+    ctx.fillStyle = '#FF8FA3';
+    ctx.beginPath(); ctx.arc(x, y, 3, 0, Math.PI*2); ctx.fill();
+  });
+  // 建议
+  if(dataList.length >= 2){
+    const diff = dataList[dataList.length-1].val - dataList[0].val;
+    let sug = '';
+    if(diff > 0.5) sug = '📈 体重上升,建议适当控制饮食、增加有氧运动(如快走 30 分钟)';
+    else if(diff < -0.5) sug = '📉 体重下降,注意补充蛋白质,保持营养均衡';
+    else sug = '➡️ 体重平稳,继续保持健康的饮食和运动习惯 🍡';
+    $('#weightSuggest').textContent = sug;
+  } else {
+    $('#weightSuggest').textContent = '继续记录,看到趋势后会有更精准的建议～';
+  }
+}
+function renderMoodCal();
+  renderWeightCal();{
+  $('#moodMonthLabel').textContent = `${moodYear}年${moodMonth+1}月`;
+  $('#moodCal').innerHTML = buildMonthCal(new Date(moodYear, moodMonth, 1), d => data.moods[d]);
+  // 但 cell 是空 div,我们要重新渲染带 mood 颜色
+  const y = moodYear, m = moodMonth;
+  const first = new Date(y, m, 1);
+  const last = new Date(y, m+1, 0);
+  const startDay = first.getDay();
+  const days = last.getDate();
+  const t = today();
+  let html = '';
+  for(let i=0;i<startDay;i++) html += '<div class="cal-cell"></div>';
+  for(let d=1; d<=days; d++){
+    const ds = `${y}-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+    const mood = data.moods[ds];
+    const has = mood ? 'has' : '';
+    const todayCls = ds===t?'today':'';
+    let moodCls = '';
+    if(mood) moodCls = 'mood-' + mood;
+    html += `<div class="cal-cell ${has} ${todayCls} ${moodCls}">${d}</div>`;
+  }
+  $('#moodCal').innerHTML = html;
+}
+function changeMoodMonth(d){
+  moodMonth += d;
+  if(moodMonth < 0){ moodMonth = 11; moodYear--; }
+  if(moodMonth > 11){ moodMonth = 0; moodYear++; }
+  renderMoodCal();
+  renderWeightCal();;
+}
+function changeExMonth(d){
+  exMonth += d;
+  if(exMonth < 0){ exMonth = 11; exYear--; }
+  if(exMonth > 11){ exMonth = 0; exYear++; }
+  renderExCal();
+}
+function renderExCal(){
+  $('#exMonthLabel').textContent = `${exYear}年${exMonth+1}月`;
+  const y = exYear, m = exMonth;
+  const first = new Date(y, m, 1);
+  const last = new Date(y, m+1, 0);
+  const startDay = first.getDay();
+  const days = last.getDate();
+  const t = today();
+  let html = '';
+  for(let i=0;i<startDay;i++) html += '<div class="cal-cell"></div>';
+  for(let d=1; d<=days; d++){
+    const ds = `${y}-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+    const has = data.exercises.some(e => e.date === ds);
+    const todayCls = ds===t?'today':'';
+    html += `<div class="cal-cell ${has?'has':''} ${todayCls}">${d}</div>`;
+  }
+  $('#exCal').innerHTML = html;
+  // 统计
+  const monthExs = data.exercises.filter(e => e.date.startsWith(`${y}-${String(m+1).padStart(2,'0')}`));
+  const days2 = new Set(monthExs.map(e => e.date));
+  const total = monthExs.reduce((s,e) => s + (e.dur||0), 0);
+  const types = new Set(monthExs.map(e => e.name));
+  $('#exDays').textContent = days2.size;
+  $('#exTotal').textContent = total;
+  $('#exAvg').textContent = days2.size ? Math.round(total / days2.size) : 0;
+  $('#exTypes').textContent = types.size;
+}
+function addExercise(){
+  const name = $('#exName').value.trim();
+  const dur = parseInt($('#exDur').value) || 0;
+  if(!name) return toast('请输入运动名称');
+  if(!dur) return toast('请输入时长');
+  if(!curExType) return toast('请选择运动类型');
+  data.exercises.unshift({name, dur, type:curExType, date:today(), ts:Date.now()});
+  saveData();
+  $('#exName').value = ''; $('#exDur').value = '';
+  renderExCal();
+  toast('🏁 运动打卡成功 +1 金币');
+  addCoin(1, 'move', '运动打卡');
+}
+function addFood(){
+  const name = $('#foodName').value.trim();
+  const amt = parseFloat($('#foodAmt').value) || 0;
+  const cal = parseFloat($('#foodCal').value) || 0;
+  const c = parseFloat($('#foodC').value) || 0;
+  const p = parseFloat($('#foodP').value) || 0;
+  const f = parseFloat($('#foodF').value) || 0;
+  if(!name) return toast('请输入食物');
+  data.foods.unshift({name, amt, cal, c, p, f, date:today(), ts:Date.now()});
+  saveData();
+  $('#foodName').value = ''; $('#foodAmt').value = ''; $('#foodCal').value = ''; $('#foodC').value = ''; $('#foodP').value = ''; $('#foodF').value = '';
+  renderFoods();
+  toast('🍽️ 食物已记录');
+}
+function renderFoods(){
+  const todayFoods = data.foods.filter(f => f.date === today());
+  const total = todayFoods.reduce((s,f) => ({
+    cal: s.cal + (f.cal||0),
+    c: s.c + (f.c||0),
+    p: s.p + (f.p||0),
+    f: s.f + (f.f||0)
+  }), {cal:0, c:0, p:0, f:0});
+  const totalMacro = total.c*4 + total.p*4 + total.f*2 || 1;
+  $('#barC').style.width = (total.c*4 / totalMacro * 100) + '%';
+  $('#barP').style.width = (total.p*4 / totalMacro * 100) + '%';
+  $('#barF').style.width = (total.f*2 / totalMacro * 100) + '%';
+  $('#totalC').textContent = total.c.toFixed(1);
+  $('#totalP').textContent = total.p.toFixed(1);
+  $('#totalF').textContent = total.f.toFixed(1);
+  $('#totalCal').textContent = total.cal;
+  $('#foodList').innerHTML = todayFoods.length ? todayFoods.map((f,i) => `
+    <tr>
+      <td>${escapeHtml(f.name)}</td>
+      <td class="num">${f.amt}</td>
+      <td class="num">${f.cal}</td>
+      <td class="num">${f.c}</td>
+      <td class="num">${f.p}</td>
+      <td class="num">${f.f}</td>
+      <td><a onclick="removeFood(${data.foods.indexOf(f)})" style="color:var(--text-mute);cursor:pointer">✕</a></td>
+    </tr>
+  `).join('') : '<tr><td colspan="7" class="muted tc tiny">还没记录,先吃一口吧 🍡</td></tr>';
+}
+function removeFood(idx){
+  data.foods.splice(idx, 1);
+  saveData();
+  renderFoods();
+}
+
+/* ===== 理财 ===== */
+const ACCOUNTS = [
+  {id:'wx',name:'微信',full:'微信支付',css:'wx',url:'https://wx.qq.com'},
+  {id:'zfb',name:'支付宝',full:'支付宝账户',css:'zfb',url:'https://www.alipay.com'},
+  {id:'abc',name:'农行卡',full:'中国农业银行',css:'abc',url:'https://www.abchina.com'},
+  {id:'ccb',name:'建行卡',full:'中国建设银行',css:'ccb',url:'https://www.ccb.com'},
+  {id:'bcm',name:'交行卡',full:'交通银行',css:'bcm',url:'https://www.bankcomm.com'},
+  {id:'cmb',name:'招行信用卡',full:'招商银行信用卡',css:'cmb',url:'https://www.cmbchina.com'},
+  {id:'ccb-card',name:'建行信用卡',full:'中国建设银行信用卡',css:'ccb-card',url:'https://www.ccb.com'}
+];
+function renderFinance(){
+  if(!data.currentAccount) data.currentAccount = 'wx';
+  $('#accountTabs').innerHTML = ACCOUNTS.map(a =>
+    `<div class="account-tab ${a.id===data.currentAccount?'active':''}" onclick="switchAccount('${a.id}')">${a.name}</div>`
+  ).join('');
+  const a = ACCOUNTS.find(x => x.id === data.currentAccount);
+  const card = $('#accountCard');
+  card.className = 'account-card ' + a.css;
+  $('#accName').textContent = a.full;
+  // 计算余额
+  const items = data.finance.filter(f => f.account === a.id);
+  const bal = items.reduce((s,f) => f.type==='in' ? s+f.amt : s-f.amt, 0) + (data.accountBalance[a.id] || 0);
+  $('#accBalance').textContent = '¥' + bal.toFixed(2);
+  const [wkS, wkE] = weekOfDate(today());
+  const week = data.finance.filter(f => f.account === a.id && f.date >= wkS && f.date <= wkE);
+  const win = week.filter(f => f.type==='in').reduce((s,f) => s+f.amt, 0);
+  const wout = week.filter(f => f.type==='out').reduce((s,f) => s+f.amt, 0);
+  $('#weekIn').textContent = '¥' + win.toFixed(2);
+  $('#weekOut').textContent = '¥' + wout.toFixed(2);
+  $('#weekNet').textContent = '¥' + (win - wout).toFixed(2);
+  $('#weekNet').className = 'fs-num ' + ((win-wout)>=0 ? 'in' : 'out');
+  $('#accMeta').textContent = `${items.length} 笔记录 · 本周结余 ¥${(win-wout).toFixed(2)}`;
+  $('#finListTitle').textContent = `${a.name} · 交易明细`;
+  // 列表
+  if(!items.length){
+    $('#financeList').innerHTML = '<div class="empty-state"><div class="ico">💳</div><p>还没有记录,先记一笔吧～</p></div>';
+    return;
+  }
+  $('#financeList').innerHTML = items.slice(0, 50).map(f => `
+    <div class="finance-row">
+      <div class="finance-icon">${f.type==='in' ? '💰' : '🛒'}</div>
+      <div class="finance-info">
+        <div class="finance-name">${escapeHtml(f.name)}</div>
+        <div class="finance-purpose">${escapeHtml(f.purpose||'')} · ${f.date}</div>
+      </div>
+      <div class="finance-amt ${f.type}">${f.type==='in'?'+':'-'}¥${f.amt.toFixed(2)}</div>
+    </div>
+  `).join('');
+}
+function switchAccount(id){
+  data.currentAccount = id;
+  saveData();
+  renderFinance();
+}
+function addFinance(){
+  const type = $('#finType').value;
+  const amt = parseFloat($('#finAmt').value) || 0;
+  const name = $('#finName').value.trim();
+  const purpose = $('#finPurpose').value.trim();
+  if(!amt) return toast('请输入金额');
+  if(!name) return toast('请输入项目');
+  data.finance.unshift({type, amt, name, purpose, account:data.currentAccount, date:today(), ts:Date.now()});
+  saveData();
+  $('#finAmt').value = ''; $('#finName').value = ''; $('#finPurpose').value = '';
+  renderFinance();
+  toast('💰 记录已保存');
+}
+
+const PODCASTS = [
+  {id:'wuliao', name:'无聊斋', host:'史炎 / 刘旸教主 / 宋万博', cat:'脱口秀', cover:'🎤', desc:'几个脱口秀演员闲聊人生的播客,聊生活、聊职业、聊那些有的没的,听他们讲话会忍不住笑出来。',
+    link:'https://www.xiaoyuzhoufm.com/podcast/5e2821d6418a84a0461e1b3f', tag:'小宇宙'},
+  {id:'yanzhong', name:'岩中花述', host:'鲁豫', cat:'文化', cover:'🌺', desc:'鲁豫的播客,以「花」喻人,每期对谈一位女性。嘉宾从作家、学者到艺术家,聊她们的生命经验与时代。',
+    link:'https://www.xiaoyuzhoufm.com/podcast/61e78f5d8a4acf0011b6e9b8', tag:'小宇宙'},
+  {id:'mantang', name:'慢谈', host:'鲁豫', cat:'视频', cover:'🎬', desc:'鲁豫的慢节奏视频对谈节目,一壶茶、一个人、一段长谈,适合晚上一个人静静看。',
+    link:'https://search.bilibili.com/all?keyword=%E9%B2%81%E8%B1%AB%E6%85%A2%E8%B0%88', tag:'B站视频'},
+  {id:'buzhuangle', name:'不装了', host:'李诞 / 王勉 / 赵晓卉', cat:'脱口秀', cover:'🃏', desc:'李诞带着脱口秀演员们一本正经地聊天,主打「不装」,每个嘉宾都挺真。',
+    link:'https://www.xiaoyuzhoufm.com/podcast/5eb98f5f418a84a0461e1b3e', tag:'小宇宙'},
+  {id:'wenhua', name:'文化有限', host:'颠颠 / 大壹 / 超哥', cat:'文化', cover:'📖', desc:'三个文化行业从业者一起读书,聊书、聊影视、聊一切有意思的。氛围松弛,适合通勤听。',
+    link:'https://www.xiaoyuzhoufm.com/podcast/5e0e6e6b418a84a0461e1b3f', tag:'小宇宙'},
+  {id:'shangye', name:'商业就是这样', host:'肖文阁 / 约小亚', cat:'商业', cover:'💼', desc:'拆解日常消费品的商业逻辑,听完再看广告会觉得完全不一样。',
+    link:'https://www.xiaoyuzhoufm.com/podcast/5f0c8a4f418a84a0461e1b40', tag:'小宇宙'},
+  {id:'shengyu', name:'剩余价值', host:'李厚辰 / 戚振宇', cat:'社会', cover:'🌍', desc:'严肃又有温度的社会议题播客,聊工作、聊消费、聊时代情绪,听完会想很多。',
+    link:'https://www.xiaoyuzhoufm.com/podcast/5eb98f5f418a84a0461e1b3d', tag:'小宇宙'},
+  {id:'zongheng', name:'纵横四海', host:'关雅荻', cat:'对谈', cover:'⚓', desc:'对谈全球各领域有意思的人,英文访谈为主,选题广泛,适合练习听力和开阔视野。',
+    link:'https://www.xiaoyuzhoufm.com/podcast/5eb98f5f418a84a0461e1b3c', tag:'小宇宙'},
+  {id:'sanwuhuan', name:'三五环', host:'刘飞', cat:'互联网', cover:'🛋️', desc:'互联网产品经理闲聊消费、创业、产品,讲产品背后的故事,挺下饭。',
+    link:'https://www.xiaoyuzhoufm.com/podcast/5eb98f5f418a84a0461e1b3b', tag:'小宇宙'},
+  {id:'shijie', name:'声东击西', host:'王雪琨 / 张瑞', cat:'时事', cover:'📡', desc:'「以新闻为切口,关注事件背后的逻辑」,严肃媒体人做的深度播客,讲真话、不煽情。',
+    link:'https://www.xiaoyuzhoufm.com/podcast/5eb98f5f418a84a0461e1b3a', tag:'小宇宙'},
+  {id:'guofeng', name:'果壳电台', host:'果壳编辑部', cat:'科普', cover:'🔬', desc:'硬核科普播客,讲生物、讲宇宙、讲AI,听完觉得自己变聪明了一点。',
+    link:'https://www.xiaoyuzhoufm.com/podcast/5eb98f5f418a84a0461e1b39', tag:'小宇宙'},
+  {id:'ted', name:'TED Radio Hour', host:'NPR', cat:'演讲', cover:'🌐', desc:'把多个 TED 演讲串成一个主题,英文播客,适合练习听力和学表达。',
+    link:'https://www.npr.org/programs/ted-radio-hour/', tag:'英文'},
+  {id:'mori', name:'随机波动', host:'于婉莹 / 张之琪 / 戴梦頔', cat:'女性', cover:'🌸', desc:'三个女性媒体人聊女性处境,温柔但有力,听完会觉得「原来不止我这样想」。',
+    link:'https://www.xiaoyuzhoufm.com/podcast/5e1b1c5c418a84a0461e1b40', tag:'小宇宙'},
+  {id:'buke', name:'不可不读', host:'项飙 / 人类学家', cat:'学术', cover:'🎓', desc:'人类学家项飙谈现代社会「附近」的消失,以及我们如何重新建立联系。',
+    link:'https://www.xiaoyuzhoufm.com/podcast/5f0c8a4f418a84a0461e1b41', tag:'小宇宙'},
+];
+const PODCAST_CATS = ['全部','脱口秀','文化','对谈','商业','社会','时事','科普','女性','视频'];
+
+function renderPodcasts(){
+  const kw = ($('#podcastSearch')?.value || '').trim().toLowerCase();
+  const tab = window._podcastTab || '全部';
+  let list = PODCASTS;
+  if(tab !== '全部') list = list.filter(p => p.cat === tab);
+  if(kw) list = list.filter(p =>
+    (p.name+p.host+p.cat+p.desc).toLowerCase().includes(kw));
+  // 分类tab
+  const tabsEl = $('#podcastTabs');
+  if(tabsEl){
+    tabsEl.innerHTML = PODCAST_CATS.map(c =>
+      `<div class="podcast-tab ${c===tab?'active':''}" onclick="window._podcastTab='${c}';renderPodcasts()">${c}</div>`
+    ).join('');
+  }
+  // 列表
+  const listEl = $('#podcastList');
+  if(listEl){
+    listEl.innerHTML = list.map(p => {
+      const isVideo = p.tag === 'B站视频' || p.tag === '抖音';
+      return `<div class="podcast-card" onclick="window.open('${p.link}','_blank')">
+        <div class="podcast-cover">${p.cover}</div>
+        <div class="podcast-body">
+          <div class="podcast-name">${p.name}</div>
+          <div class="podcast-host">🎙️ ${p.host} · <span class="tag" style="background:#FFE5EC;color:#FF6B8A">${p.cat}</span></div>
+          <div class="podcast-desc">${p.desc}</div>
+          <div class="podcast-tags">
+            <a href="${p.link}" target="_blank" class="${isVideo?'video':''}">▶ ${p.tag} 收听/观看</a>
+          </div>
+        </div>
+      </div>`;
+    }).join('') || '<div class="muted" style="text-align:center;padding:30px">没有匹配的播客,试试别的关键词～</div>';
+  }
+  // 今日推荐
+  const todayEl = $('#podcastToday');
+  if(todayEl){
+    const idx = new Date().getDate() % PODCASTS.length;
+    const p = PODCASTS[idx];
+    const isVideo = p.tag === 'B站视频' || p.tag === '抖音';
+    todayEl.innerHTML = `<div class="podcast-featured" onclick="window.open('${p.link}','_blank')">
+      <div style="display:flex;gap:14px;align-items:flex-start">
+        <div class="podcast-cover" style="width:72px;height:72px;font-size:38px">${p.cover}</div>
+        <div style="flex:1">
+          <div style="font-size:11px;color:var(--primary);font-weight:700;margin-bottom:4px">🌸 今日精选</div>
+          <div style="font-size:18px;font-weight:800;color:var(--text);margin-bottom:6px">${p.name}</div>
+          <div style="font-size:12px;color:var(--text-light);margin-bottom:8px">🎙️ ${p.host}</div>
+          <div style="font-size:13px;color:var(--text);line-height:1.6;margin-bottom:10px">${p.desc}</div>
+          <a href="${p.link}" target="_blank" class="btn btn-primary btn-sm ${isVideo?'btn-blue':''}">▶ ${p.tag}</a>
+        </div>
+      </div>
+    </div>`;
+  }
+}
+
+// renderBlog 已迁移到播客
+// openBlog 已迁移到播客
+function addVlog(){
+  const link = $('#vlogLink').value.trim();
+  const title = $('#vlogTitle').value.trim();
+  const note = $('#vlogNote').value.trim();
+  if(!link || !title) return toast('请填写链接和标题');
+  data.vlogs.unshift({link, title, note, date:today(), ts:Date.now()});
+  saveData();
+  $('#vlogLink').value = ''; $('#vlogTitle').value = ''; $('#vlogNote').value = '';
+  toast('🎬 感悟已保存');
+  if(!data._vlogShown) data._vlogShown = 0;
+  data._vlogShown++;
+  showModal('🎬 视频感悟已保存', `<div class="muted tiny mb-2">已记录 ${data._vlogShown} 条感悟,慢慢来～</div><a class="btn btn-primary btn-block" href="${link}" target="_blank">🔗 打开原视频</a>`);
+}
+
+/* ===== 爱好练习 ===== */
+const HOBBIES = [
+  {name:'跳舞',emoji:'💃'},{name:'钢琴',emoji:'🎹'},{name:'羽毛球',emoji:'🏸'},
+  {name:'游泳',emoji:'🏊'},{name:'剪辑',emoji:'🎬'},{name:'AI学习',emoji:'🤖'},
+  {name:'瑜伽',emoji:'🧘'},{name:'绘画',emoji:'🎨'},{name:'书法',emoji:'✍️'},
+  {name:'摄影',emoji:'📷'},{name:'烘焙',emoji:'🍰'},{name:'咖啡拉花',emoji:'☕'},
+  {name:'插花',emoji:'💐'},{name:'吉他',emoji:'🎸'},{name:'尤克里里',emoji:'🪕'},
+  {name:'古筝',emoji:'🎼'},{name:'唱歌',emoji:'🎤'},{name:'配音',emoji:'🎙️'},
+  {name:'写作',emoji:'📝'},{name:'手工',emoji:'🧶'},{name:'陶艺',emoji:'🏺'},
+  {name:'围棋',emoji:'♟️'},{name:'象棋',emoji:'♜'},{name:'桥牌',emoji:'🃏'},
+  {name:'魔方',emoji:'🧊'},{name:'滑板',emoji:'🛹'},{name:'攀岩',emoji:'🧗'},
+  {name:'冲浪',emoji:'🏄'},{name:'滑雪',emoji:'⛷️'},{name:'骑行',emoji:'🚴'},
+  {name:'跑步',emoji:'🏃'},{name:'健身',emoji:'💪'},{name:'拳击',emoji:'🥊'},
+  {name:'太极',emoji:'☯️'},{name:'冥想',emoji:'🧠'},{name:'茶道',emoji:'🍵'},
+  {name:'花道',emoji:'🌸'},{name:'香道',emoji:'🪔'},{name:'葡萄酒',emoji:'🍷'},
+  {name:'美食研究',emoji:'🍳'},{name:'调酒',emoji:'🍸'},{name:'模型',emoji:'🛩️'},
+  {name:'编程',emoji:'💻'},{name:'剪辑特效',emoji:'✨'},{name:'配音秀',emoji:'🎧'},
+  {name:'播客',emoji:'🎙️'},{name:'短视频',emoji:'📱'},{name:'直播',emoji:'📡'},
+  {name:'公众号',emoji:'📰'},{name:'小红书',emoji:'📕'},{name:'B站UP主',emoji:'🎬'},
+  {name:'化妆',emoji:'💄'},{name:'穿搭',emoji:'👗'},{name:'美甲',emoji:'💅'}
+];
+const SKILLS = [
+  {name:'Python',emoji:'🐍'},{name:'Prompt Engineering',emoji:'✨'},{name:'写作',emoji:'📝'},
+  {name:'设计',emoji:'🎨'},{name:'视频剪辑',emoji:'🎬'},{name:'PPT',emoji:'📊'},
+  {name:'Excel',emoji:'📈'},{name:'数据分析',emoji:'📉'},{name:'AI绘画',emoji:'🖼️'},
+  {name:'Stable Diffusion',emoji:'🌀'},{name:'Midjourney',emoji:'🎨'},{name:'Cursor',emoji:'⚡'},
+  {name:'ChatGPT',emoji:'💬'},{name:'Claude',emoji:'🤖'},{name:'Copilot',emoji:'🪁'},
+  {name:'Notion',emoji:'🗒️'},{name:'Obsidian',emoji:'💎'},{name:'Figma',emoji:'🎨'},
+  {name:'摄影',emoji:'📷'},{name:'Premiere',emoji:'🎞️'},{name:'After Effects',emoji:'🎆'},
+  {name:'Final Cut Pro',emoji:'🎬'},{name:'Logic Pro',emoji:'🎵'},{name:'Ableton',emoji:'🎛️'},
+  {name:'Sketch',emoji:'✏️'},{name:'Web开发',emoji:'🌐'},{name:'JavaScript',emoji:'📜'},
+  {name:'TypeScript',emoji:'📘'},{name:'React',emoji:'⚛️'},{name:'Vue',emoji:'💚'},
+  {name:'Node.js',emoji:'🟩'},{name:'Rust',emoji:'🦀'},{name:'Go',emoji:'🐹'},
+  {name:'Swift',emoji:'🍎'},{name:'Kotlin',emoji:'🟪'},{name:'Unity',emoji:'🎮'},
+  {name:'Unreal',emoji:'🕹️'},{name:'Blender',emoji:'🧊'},{name:'3D建模',emoji:'🧱'},
+  {name:'SQL',emoji:'🗄️'},{name:'Tableau',emoji:'📊'},{name:'Power BI',emoji:'⚡'},
+  {name:'英语口语',emoji:'🗣️'},{name:'日语',emoji:'🎌'},{name:'法语',emoji:'🥐'},
+  {name:'西班牙语',emoji:'🌶️'},{name:'德语',emoji:'🥨'},{name:'投资',emoji:'💹'},
+  {name:'心理学',emoji:'🧠'},{name:'哲学',emoji:'🏛️'},{name:'历史',emoji:'📜'},
+  {name:'演讲',emoji:'🎤'},{name:'时间管理',emoji:'⏰'},{name:'GTD',emoji:'✅'},
+  {name:'思维导图',emoji:'🕸️'},{name:'复盘',emoji:'🔄'},{name:'OKR',emoji:'🎯'}
+];
+function renderHobbies(){
+  const q = ($('#hobbySearch')?.value || '').toLowerCase();
+  const list = HOBBIES.filter(h => !q || h.name.toLowerCase().includes(q));
+  const grid = $('#hobbyGrid');
+  if(!grid) return;
+  grid.innerHTML = list.map(h => `<div class="hobby-chip" onclick="openHobby('${h.name}','${h.emoji}')"><div class="hobby-emoji">${h.emoji}</div><div class="hobby-name">${h.name}</div></div>`).join('');
+  // 日志
+  const logs = data.hobbies || [];
+  $('#hobbyCount').textContent = `共 ${logs.length} 条打卡`;
+  if(!logs.length){
+    $('#hobbyLog').innerHTML = '<div class="empty-state"><div class="ico">🎨</div><p>选择一项爱好开始打卡吧～</p></div>';
+    return;
+  }
+  $('#hobbyLog').innerHTML = logs.slice(0, 30).map((h, i) => `
+    <div class="finance-row">
+      <div class="finance-icon">${h.emoji || '🎯'}</div>
+      <div class="finance-info">
+        <div class="finance-name">${escapeHtml(h.name)}</div>
+        <div class="finance-purpose">${h.date} · ${h.dur} 分钟${h.photo?' · 📷 有照片':''}</div>
+      </div>
+      <a class="news-link" style="cursor:pointer" onclick="removeHobby(${data.hobbies.indexOf(h)})">删除</a>
+    </div>
+  `).join('');
+}
+function openHobby(name, emoji){
+  showModal(`${emoji} ${name} · 打卡`, `
+    <div class="muted tiny mb-1">练习时长(分钟)</div>
+    <input class="input mb-2" id="h_dur" type="number" placeholder="比如 30">
+    <div class="muted tiny mb-1">练习感受</div>
+    <textarea class="textarea mb-2" id="h_note" placeholder="今天练习了什么?有什么进步或发现?"></textarea>
+    <div class="muted tiny mb-1">📷 上传照片(可选)</div>
+    <input type="file" id="h_photo" accept="image/*" style="margin-bottom:10px">
+    <button class="btn btn-primary btn-block" onclick="saveHobby('${name}','${emoji}')">💾 完成打卡</button>
+  `);
+}
+function saveHobby(name, emoji){
+  const dur = parseInt($('#h_dur').value) || 0;
+  const note = $('#h_note').value.trim();
+  const photoFile = $('#h_photo').files[0];
+  if(!dur) return toast('请填写时长');
+  if(photoFile){
+    const reader = new FileReader();
+    reader.onload = e => {
+      data.hobbies.unshift({name, emoji, dur, note, date:today(), photo:e.target.result, ts:Date.now()});
+      finishHobbySave();
+    };
+    reader.readAsDataURL(photoFile);
+  } else {
+    data.hobbies.unshift({name, emoji, dur, note, date:today(), ts:Date.now()});
+    finishHobbySave();
+  }
+}
+function finishHobbySave(){
+  saveData();
+  closeModal();
+  renderHobbies();
+  toast(`${emoji || '🎯'} 打卡成功 +1 金币`);
+  addCoin(1, 'other', '爱好打卡');
+}
+function removeHobby(idx){
+  data.hobbies.splice(idx, 1);
+  saveData();
+  renderHobbies();
+}
+
+/* ===== AI 学习 ===== */
+const PODCASTS = [
+  {name:'商业就是这样', meta:'声动活泼 · 每周更新', desc:'用商业逻辑看日常生活,小到一杯奶茶,大到一家公司。', url:'https://www.xiaoyuzhoufm.com/podcast/5e6cbaa7e0e4a36bbf2e0d8b'},
+  {name:'文化有限', meta:'大内密谈 · 文化类', desc:'每期读一本书,关于书、关于人、关于这个时代。', url:'https://www.xiaoyuzhoufm.com/podcast/5e280c5ae0e4a33b1a5b8e6a'},
+  {name:'随机波动', meta:'三位女性谈话节目', desc:'关于女性、生活、社会,温柔又有力量。', url:'https://www.xiaoyuzhoufm.com/podcast/5e280c5ae0e4a33b1a5b8e6c'},
+  {name:'不合时宜', meta:'于婉莹 · 访谈', desc:'深度访谈,关于时代、选择、坚持。', url:'https://www.xiaoyuzhoufm.com/podcast/5ed8a3b6e0e4a36bbf2e0d8c'},
+  {name:'黑水公园', meta:'影视评论播客', desc:'聊电影、聊剧、聊故事,影视迷的深夜食堂。', url:'https://www.xiaoyuzhoufm.com/podcast/5e280c5ae0e4a33b1a5b8e6e'},
+  {name:'纵横四海', meta:'人物访谈', desc:'对话各行业有趣的人,看见不一样的人生。', url:'https://www.xiaoyuzhoufm.com/podcast/5e6cbaa7e0e4a36bbf2e0d8a'},
+  {name:'知行小酒馆', meta:'有知有行 · 投资', desc:'投资,是为了更好地生活。', url:'https://www.xiaoyuzhoufm.com/podcast/5e7e9f9be0e4a36bbf2e0d8d'},
+  {name:'The Daily', meta:'NYTimes · 英文', desc:'每天 20 分钟,听懂全世界。', url:'https://www.nytimes.com/column/the-daily'},
+  {name:'TED Talks Daily', meta:'TED · 英文', desc:'全球最聪明的头脑,每天一个想法。', url:'https://www.ted.com/podcasts/ted-talks-daily'},
+  {name:'Hidden Brain', meta:'Shankar Vedantam', desc:'关于人类行为背后的隐形力量。', url:'https://hiddenbrain.org/podcast/'}
+];
+function renderPodcasts(){
+  const list = $('#podcastList');
+  if(!list) return;
+  list.innerHTML = PODCASTS.map(p => `
+    <a class="podcast-card" href="${p.url}" target="_blank" rel="noopener" style="text-decoration:none;color:inherit">
+      <div class="podcast-cover">🎙️</div>
+      <div class="podcast-info">
+        <div class="podcast-name">${p.name}</div>
+        <div class="podcast-meta">${p.meta}</div>
+        <div class="podcast-desc">${p.desc}</div>
+      </div>
+      <div class="podcast-play">▶</div>
+    </a>
+  `).join('');
+}
+function renderSkills(){
+  const q = ($('#skillSearch')?.value || '').toLowerCase();
+  const list = SKILLS.filter(s => !q || s.name.toLowerCase().includes(q));
+  const grid = $('#skillGrid');
+  if(!grid) return;
+  grid.innerHTML = list.map(s => `<div class="hobby-chip" onclick="openSkill('${s.name}','${s.emoji}')"><div class="hobby-emoji">${s.emoji}</div><div class="hobby-name">${s.name}</div></div>`).join('');
+}
+function openSkill(name, emoji){
+  // 跳转到新页面(模拟): 用模态框显示打卡
+  showModal(`${emoji} ${name} · 技能打卡`, `
+    <div class="muted tiny mb-1">练习时间</div>
+    <input class="input mb-2" id="s_time" type="datetime-local" value="${today()}T${new Date().toTimeString().slice(0,5)}">
+    <div class="muted tiny mb-1">练习时长(分钟)</div>
+    <input class="input mb-2" id="s_dur" type="number" placeholder="比如 60">
+    <div class="muted tiny mb-1">练习名称</div>
+    <input class="input mb-2" id="s_name" placeholder="比如:做了一个完整的 demo">
+    <div class="muted tiny mb-1">练后收获</div>
+    <textarea class="textarea mb-2" id="s_gain" placeholder="今天学会了什么?卡在哪里了?"></textarea>
+    <div class="muted tiny mb-1">📷 练习照片(可选)</div>
+    <input type="file" id="s_photo" accept="image/*" style="margin-bottom:10px">
+    <button class="btn btn-primary btn-block" onclick="saveSkill('${name}','${emoji}')">💾 完成打卡</button>
+  `);
+}
+function saveSkill(name, emoji){
+  const time = $('#s_time').value;
+  const dur = parseInt($('#s_dur').value) || 0;
+  const pname = $('#s_name').value.trim();
+  const gain = $('#s_gain').value.trim();
+  const photoFile = $('#s_photo').files[0];
+  if(!dur) return toast('请填写时长');
+  if(photoFile){
+    const reader = new FileReader();
+    reader.onload = e => {
+      data.skills.unshift({name, emoji, time, dur, pname, gain, photo:e.target.result, date:today(), ts:Date.now()});
+      finishSkill();
+    };
+    reader.readAsDataURL(photoFile);
+  } else {
+    data.skills.unshift({name, emoji, time, dur, pname, gain, date:today(), ts:Date.now()});
+    finishSkill();
+  }
+}
+function finishSkill(){
+  saveData();
+  closeModal();
+  toast(`${emoji || '🤖'} 技能打卡成功 +2 金币`);
+  addCoin(2, 'other', 'AI/技能学习');
+}
+
+/* ===== 复盘 ===== */
+function saveReview(){
+  const t = today();
+  const r1 = $('#rv1').value.trim();
+  const r2 = $('#rv2').value.trim();
+  const r3 = $('#rv3').value.trim();
+  if(!r1 && !r2 && !r3) return toast('至少写一点吧～');
+  data.reviews[t] = {r1, r2, r3, ts:Date.now()};
+  saveData();
+  renderReview();
+  toast('🌙 复盘已保存');
+}
+function renderReview(){
+  const t = today();
+  if(data.reviews[t]){
+    $('#rv1').value = data.reviews[t].r1 || '';
+    $('#rv2').value = data.reviews[t].r2 || '';
+    $('#rv3').value = data.reviews[t].r3 || '';
+  }
+  const list = Object.keys(data.reviews).sort().reverse().slice(0, 30);
+  $('#reviewList').innerHTML = list.length ? list.map(d => {
+    const r = data.reviews[d];
+    return `<div class="diary-entry">
+      <div class="diary-date">📅 ${d}</div>
+      <div class="diary-text"><b>✅ 完成:</b> ${escapeHtml(r.r1 || '-')}<br><b>⚠️ 卡点:</b> ${escapeHtml(r.r2 || '-')}<br><b>🌟 优化:</b> ${escapeHtml(r.r3 || '-')}</div>
+    </div>`;
+  }).join('') : '<div class="empty-state"><div class="ico">🌙</div><p>写一次复盘,看见今天的自己</p></div>';
+}
+
+/* ===== 奖励/心愿 ===== */
+function renderRewards(){
+  $('#bigCoin').textContent = data.coins;
+  $('#streakDays').textContent = data.streak || 0;
+  $('#totalEarn').textContent = data.totalEarn;
+  $('#totalCost').textContent = data.totalCost;
+  $('#coinTask').textContent = data.todayCoin.task;
+  $('#coinMove').textContent = data.todayCoin.move;
+  $('#coinEng').textContent = data.todayCoin.eng;
+  $('#coinOther').textContent = data.todayCoin.other;
+  // 心愿
+  $('#wishGrid').innerHTML = data.wishes.map(w => {
+    const ok = data.coins >= w.cost && !w.exchanged;
+    return `<div class="wish-card ${w.exchanged?'exchanged':''} ${ok?'exchangeable':''}" onclick="exchangeWish(${w.id})">
+      <div class="wish-emoji">${w.exchanged?'✅':'🎁'}</div>
+      <div class="wish-name">${escapeHtml(w.name)}</div>
+      <div class="wish-cost">🪙 ${w.cost}</div>
+    </div>`;
+  }).join('');
+  // 历史
+  if(!data.coinHistory.length){
+    $('#coinHistory').innerHTML = '<div class="empty-state"><div class="ico">📜</div><p>还没有金币记录,去完成任务赚金币吧</p></div>';
+    return;
+  }
+  $('#coinHistory').innerHTML = data.coinHistory.slice(0, 50).map(h => `
+    <div class="history-item">
+      <div class="history-coin ${h.delta>0?'plus':'minus'}">${h.delta>0?'+':''}${h.delta}</div>
+      <div style="flex:1">${escapeHtml(h.note || '')}</div>
+      <div class="muted tiny">${new Date(h.time).toLocaleString('zh-CN',{month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'})}</div>
+    </div>
+  `).join('');
+}
+function exchangeWish(id){
+  const w = data.wishes.find(x => x.id === id);
+  if(!w) return;
+  if(w.exchanged) return toast('已经兑换过啦～');
+  if(data.coins < w.cost) return toast(`还差 ${w.cost - data.coins} 枚金币`);
+  if(confirm(`确认用 ${w.cost} 金币兑换「${w.name}」吗?`)){
+    w.exchanged = true;
+    costCoin(w.cost, `兑换心愿:${w.name}`);
+    renderRewards();
+    toast('🎉 兑换成功!好好享受吧～');
+  }
+}
+function openWishModal(){
+  showModal('➕ 添加心愿', `
+    <div class="muted tiny mb-1">心愿名称</div>
+    <input class="input mb-2" id="w_name" placeholder="比如:一顿火锅">
+    <div class="muted tiny mb-1">所需金币</div>
+    <input class="input mb-2" id="w_cost" type="number" placeholder="比如 50">
+    <button class="btn btn-primary btn-block" onclick="addWish()">保存心愿</button>
+  `);
+}
+function addWish(){
+  const name = $('#w_name').value.trim();
+  const cost = parseInt($('#w_cost').value) || 0;
+  if(!name || !cost) return toast('请填完整');
+  const id = Date.now();
+  data.wishes.push({id, name, cost, exchanged:false});
+  saveData();
+  closeModal();
+  renderRewards();
+  toast('心愿已加入清单');
+}
+
+/* ===== 启动 ===== */
+initSplash();
+initAvatar();
+
+/* ===== PWA 注册 ===== */
+if('serviceWorker' in navigator){
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('service-worker.js').then(()=>{}).catch(()=>{});
+  });
+}
+</script>
+
+</body>
+</html>
