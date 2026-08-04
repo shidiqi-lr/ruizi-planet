@@ -1,0 +1,25 @@
+{
+  "name": "小丸子工作台 · 星星大魔王",
+  "short_name": "小丸子工作台",
+  "description": "一个治愈系个人生活管理工作台，樱桃小丸子配色",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FFF8E7",
+  "theme_color": "#FF8FA3",
+  "lang": "zh-CN",
+  "icons": [
+    {
+      "src": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'><rect width='192' height='192' rx='40' fill='%23FFB6C1'/><text x='50%25' y='62%25' font-size='120' text-anchor='middle' fill='%235C4A3A'>🍡</text></svg>",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'><rect width='512' height='512' rx='100' fill='%23FFB6C1'/><text x='50%25' y='62%25' font-size='320' text-anchor='middle' fill='%235C4A3A'>🍡</text></svg>",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
